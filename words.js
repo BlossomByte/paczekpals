@@ -1,3 +1,13 @@
+/* =====================================================================
+   WORD LIST  (edit this file on GitHub, paste from Excel, then Save)
+   Format, one word / phrase / sentence per line:
+       Polish | English | Example sentence (English translation)
+   Excel columns pasted straight in also work (tab-separated).
+   Rules: one line per word, keep it BETWEEN the two backticks, and do
+   not type a backtick or a dollar sign followed by a curly brace in it.
+   New words are merged into index.html the next time the page loads.
+   Words you already have are skipped, and your Mastered progress stays.
+   ===================================================================== */
 window.EXTERNAL_WORD_LIST = `
 przygotowywać | to prepare | Przygotowuję składniki.
 mieszać | to mix | Mieszam krem.
