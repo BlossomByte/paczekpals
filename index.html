@@ -191,15 +191,23 @@ header .nav{flex:0 0 auto;padding:.3rem .75rem;min-height:46px;font-size:.95rem}
 /* ---- popover backdrop dimmer + caret tail (mobile) ---- */
 .dim{display:none}
 @media(max-width:767px){
- .dim{display:block;position:fixed;inset:0;z-index:40;background:rgba(74,37,69,.32);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s .25s}
- .dim.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s}
- .trigger{position:relative;z-index:50}
- .sidebar{top:68px;z-index:50}
+ .dim{display:block;position:fixed;inset:0;z-index:40;background:rgba(58,31,50,.25);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);border-radius:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s .25s}
+ .dim.open{opacity:1;visibility:visible;transition:opacity .25s}
+ .trigger{position:relative;z-index:45}
+ .sidebar{top:68px}
  .sidebar::before{content:'';position:absolute;left:50%;top:-16px;transform:translateX(-50%);border:11px solid transparent;border-top:0;border-bottom:13px solid var(--plum)}
  .sidebar::after{content:'';position:absolute;left:50%;top:-10px;transform:translateX(-50%);border:8px solid transparent;border-top:0;border-bottom:10px solid #E8F7FF}
 }
-</style>
 
+/* ---- Word Bank: flat striped rows, search, filter pills ---- */
+.wlist{display:flex;flex-direction:column;gap:4px}
+.wrow{display:flex;align-items:center;gap:.5rem;padding:.4rem .6rem;border-radius:14px;background:#FFFDF9}
+.wrow:nth-child(even){background:#FFF0F8}
+.wrow input[type=text]{border:3px solid var(--plum);border-radius:12px;padding:.35rem .55rem;font-size:.9rem;background:#fff}
+.ibtn{background:none;border:none;cursor:pointer;padding:.3rem;border-radius:10px;display:inline-flex;transition:background .15s}
+.ibtn:hover{background:rgba(74,37,69,.1)}.ibtn:focus-visible{outline:3px dashed var(--red)}
+.pillS{min-height:34px;padding:.1rem .65rem;font-size:.8rem;gap:.25rem;border-width:3px;box-shadow:0 0 0 3px #fff,0 2px 0 var(--plum)}
+</style>
 </head>
 <body>
 <div class="max-w-xl mx-auto px-4 pb-16" id="wrap">
@@ -269,8 +277,11 @@ let words=[],removed=[],hadSaved=false,mergedCount=0;
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.words)){words=d.words;hadSaved=words.length>0}if(d&&Array.isArray(d.removed))removed=d.removed}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({words,removed}))}catch(e){}};
 function wordSource(){let x=window.EXTERNAL_WORD_LIST;if(Array.isArray(x))x=x.join('\n');return typeof x==='string'&&parseRows(x).length?x:WORD_LIST}
-function mergeList(){const have=new Set(words.map(w=>norm(w.pl)));let n=0;
- parseRows(wordSource()).forEach((r,i)=>{const k=norm(r.pl);if(have.has(k)||removed.includes(k))return;have.add(k);words.push({id:'l'+Date.now().toString(36)+i,pl:r.pl,en:r.en,ex:r.ex,lv:1});n++});return n}
+let updatedCount=0;
+function mergeList(){const idx=new Map(words.map(w=>[norm(w.pl),w]));let n=0;updatedCount=0;
+ parseRows(wordSource()).forEach((r,i)=>{const k=norm(r.pl);if(removed.includes(k))return;const w=idx.get(k);
+  if(w){if(!w.ed&&r.ex&&r.ex!==w.ex){w.ex=r.ex;updatedCount++}return}
+  const nw={id:'l'+Date.now().toString(36)+i,pl:r.pl,en:r.en,ex:r.ex,lv:1};words.push(nw);idx.set(k,nw);n++});return n}
 words.forEach(w=>{if(!(w.lv>=1&&w.lv<=4))w.lv=w.m?4:1;delete w.m});
 mergedCount=mergeList();save();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -326,7 +337,7 @@ function layout(stage){
  const aside=`<aside id="panel" class="sidebar stk p-4 ${panelOpen?'open':''}" style="background:#E8F7FF;border-width:3px" role="dialog" aria-label="Deck options">${panelInner()}</aside>`;
  const trig=`<div class="trigger flex justify-center mb-3"><button id="ptrig" class="pill ${panelOpen?'open':''}" style="background:#E8F7FF" aria-haspopup="dialog" aria-expanded="${panelOpen}" onclick="togglePanel(event)">${ico('gear',18)} Cram: ${pref.cram?'ON':'OFF'} • ${dl} • ${pool().length} left ${ico('chev',16)}</button></div>`;
  return `<div class="study-grid"><div class="dim ${panelOpen?'open':''}" id="dim"></div>${aside}<section class="stage">${trig}${stage}</section></div>`}
-function setCram(){pref.cram=!pref.cram;savePref();flipped=false;panelOpen=false;St.cur=null;Q.cur=null;if(mode==='quiz')nextQ();render()}
+function setCram(){pref.cram=!pref.cram;savePref();M.tiles=[];flipped=false;panelOpen=false;St.cur=null;Q.cur=null;if(mode==='quiz')nextQ();render()}
 const noCram=()=>`<div class="stk p-6 text-center" style="background:var(--mint)"><div class="die inline-block bob">${ART.cupcake(110)}</div><h2 class="text-2xl font-extrabold mt-2">Nothing to cram!</h2><p class="font-bold mb-3">No Raw Dough or Rising words left.</p><button class="btn pink" onclick="setCram()">Turn Cram off</button></div>`;
 
 const CHEERS=['Słodko! Sweet job!','Świetnie! Keep going!','Czas na pączka!','Pysznie! You got this!','Brawo! Well done!','Dasz radę! You can!','Mniam! So tasty!','Super! Almost baked!'];
@@ -391,7 +402,7 @@ function answer(id){
  else Q.streak=0;
  render()}
 function newMatch(){
- const pick=shuf(words).slice(0,Math.min(5,words.length));M.total=pick.length;M.found=0;M.sel=null;M.order=[];
+ const src=pool().length>=2?pool():words,pick=shuf(src).slice(0,Math.min(5,src.length));M.total=pick.length;M.found=0;M.sel=null;M.order=[];
  M.tiles=shuf(pick.flatMap(w=>[{k:w.id+'p',id:w.id,t:w.pl,pl:1},{k:w.id+'e',id:w.id,t:w.en,pl:0}]))}
 function viewMatch(){
  const fin=M.found===M.total;
@@ -405,39 +416,70 @@ function tapTile(k){
  if(!M.sel){M.sel=t;return render()}
  if(M.sel.k===k){M.sel=null;return render()}
  const a=M.sel;M.sel=null;
- if(a.id===t.id&&a.pl!==t.pl){a.done=t.done=true;M.found++;M.order.unshift(a.id);pops(8);render();if(M.found===M.total)pops(30)}
- else{render();[a.k,k].forEach(x=>{const e=document.getElementById('t-'+x);e&&e.classList.add('shake')});}}
+ if(a.id===t.id&&a.pl!==t.pl){a.done=t.done=true;M.found++;M.order.unshift(a.id);{const w=words.find(x=>x.id===a.id);if(w){const[lo,ln]=lvl(w,1);toast(lvMsg(lo,ln,1))}}pops(8);render();if(M.found===M.total)pops(30)}
+ else{{const w=words.find(x=>x.id===a.id);if(w)lvl(w,-1)}render();[a.k,k].forEach(x=>{const e=document.getElementById('t-'+x);e&&e.classList.add('shake')});}}
 
-function openBank(){
+let bankMsg='',bankMsgAt='add',bankQ='',bankLv=0,editId=null;
+const fold=t=>norm(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+const msgBox=at=>bankMsg&&bankMsgAt===at?`<div role="status" style="margin-top:.75rem;padding:.5rem .75rem;border:3px solid var(--plum);border-radius:14px;font-weight:700;font-size:.9rem;background:${/^(Added [1-9]|Merged)/.test(bankMsg)?'var(--mint)':'var(--yellow)'}">${esc(bankMsg)}</div>`:'';
+function bankFiltered(){const q=fold(bankQ);return words.filter(w=>(!bankLv||w.lv===bankLv)&&(!q||fold(w.pl).includes(q)||fold(w.en).includes(q)))}
+function rowHTML(w){
+ if(editId===w.id)return `<li class="wrow" style="display:block;background:#E8F7FF"><div class="grid gap-2"><input type="text" id="e-pl" value="${esc(w.pl)}" aria-label="Polish word"><input type="text" id="e-en" value="${esc(w.en)}" aria-label="English meaning"><input type="text" id="e-ex" value="${esc(w.ex)}" aria-label="Example sentence"></div><div class="flex gap-2 mt-2 justify-end"><button class="btn cream" style="min-height:40px;font-size:.9rem" onclick="cancelEdit()">Cancel</button><button class="btn mint" style="min-height:40px;font-size:.9rem" onclick="saveEdit('${w.id}')">Save</button></div></li>`;
+ return `<li class="wrow">${badge(w,1)}<span class="flex-1 min-w-0 text-sm font-bold break-words">${esc(w.pl)} <span class="opacity-60">→ ${esc(w.en)}</span></span><button class="ibtn" onclick="startEdit('${w.id}')" aria-label="Edit ${esc(w.pl)}">${ico('pen',20)}</button><button class="ibtn" onclick="del('${w.id}')" aria-label="Delete ${esc(w.pl)}">${ico('trash',20)}</button></li>`}
+function renderList(){const L=document.getElementById('wlist');if(!L)return;const f=bankFiltered();
+ L.innerHTML=f.length?f.slice(0,150).map(rowHTML).join('')+(f.length>150?`<li class="text-sm font-bold opacity-70 text-center py-2">Showing 150 of ${f.length}. Search to narrow it down.</li>`:''):`<li class="text-center font-bold opacity-70 py-3">No words match.</li>`;
+ const n=document.getElementById('wshow');if(n)n.textContent=`(${f.length} of ${words.length})`;const c=document.getElementById('wcount');if(c)c.textContent=`(${words.length})`}
+function renderPills(){const P=document.getElementById('wpills');if(!P)return;P.innerHTML=[[0,'All'],[1,'L1 Raw'],[2,'L2 Rising'],[3,'L3 Baked'],[4,'L4 Master']].map(([l,t])=>`<button class="pill pillS ${bankLv===l?'act':''}" aria-pressed="${bankLv===l}" onclick="setLvFilter(${l})">${l?ico(LV[l].i,14):''}${t}</button>`).join('')}
+function setLvFilter(l){bankLv=l;editId=null;renderPills();renderList()}
+function startEdit(id){editId=id;renderList();const e=document.getElementById('e-pl');if(e&&e.focus)e.focus()}
+function cancelEdit(){editId=null;renderList()}
+function saveEdit(id){const w=words.find(x=>x.id===id);if(!w)return;
+ const pl=document.getElementById('e-pl').value.trim(),en=document.getElementById('e-en').value.trim(),ex=document.getElementById('e-ex').value.trim();
+ if(!pl||!en)return toast('Polish and English can\u2019t be empty');
+ const k=norm(pl),old=norm(w.pl);
+ if(k!==old&&words.some(x=>x.id!==id&&norm(x.pl)===k))return toast('Another card already uses that Polish word');
+ if(k!==old){if(!removed.includes(old))removed.push(old);removed=removed.filter(x=>x!==k)}
+ w.pl=pl;w.en=en;w.ex=ex;w.ed=true;save();editId=null;renderList();toast('Saved')}
+function cleanDupes(){const m=new Map();let d=0;
+ words.forEach(w=>{const k=norm(w.pl),o=m.get(k);if(!o){m.set(k,w);return}d++;const keep=w.lv>o.lv?w:o,drop=keep===w?o:w;if(!keep.ex&&drop.ex)keep.ex=drop.ex;if(!keep.en&&drop.en)keep.en=drop.en;m.set(k,keep)});
+ words=[...m.values()];if(d)save();bankMsgAt='tools';bankMsg=d?`Merged ${d} duplicate${d===1?'':'s'} \u2022 kept the highest level of each`:'No duplicates found';openBank(true)}
+function refreshBank(){renderList()}
+function openBank(keep){if(!keep)bankMsg='';editId=null;
  document.getElementById('modal').innerHTML=`<div class="mask" onclick="if(event.target===this)closeBank()"><div class="stk p-4 w-full max-w-lg overflow-auto" style="max-height:92vh;background:var(--cream)">
-  <div class="flex items-center justify-between mb-2"><h2 class="text-2xl font-extrabold flex items-center gap-2">${ico('words',28)} Word Bank <span class="text-base opacity-70">(${words.length})</span></h2><button class="btn red" style="min-height:44px;padding:.2rem .9rem" onclick="closeBank()" aria-label="Close">${ico('close',20)}</button></div>
+  <div class="flex items-center justify-between mb-2"><h2 class="text-2xl font-extrabold flex items-center gap-2">${ico('words',28)} Word Bank <span class="text-base opacity-70" id="wcount">(${words.length})</span></h2><button class="btn red" style="min-height:44px;padding:.2rem .9rem" onclick="closeBank()" aria-label="Close">${ico('close',20)}</button></div>
   <p class="font-bold text-sm mb-1">Paste rows: <code>Polish | English | Example sentence</code> (words, phrases or sentences — Excel/Sheets paste works too)</p>
   <textarea id="paste" rows="5" placeholder="Drożdże | Yeast | Dodaj drożdże do mleka. (Add yeast to the milk.)"></textarea>
   <button class="btn pink w-full mt-3 flex items-center justify-center gap-2" onclick="addWords()">${ico('plus',20)} Add to bank</button>
+  ${msgBox('add')}
   <div class="grid grid-cols-2 gap-3 mt-4"><button class="btn mint flex items-center justify-center gap-2" onclick="exportJ()">${ico('down',20)} Export Backup (.json)</button><button class="btn mint flex items-center justify-center gap-2" onclick="document.getElementById('imp').click()">${ico('up',20)} Import Backup</button></div>
   <input type="file" id="imp" accept=".json,application/json" class="hidden" onchange="importJ(this)">
-  <div class="mt-4 flex gap-2"><button class="btn cream" style="font-size:.85rem" onclick="resetProg()">Reset progress</button><button class="btn cream" style="font-size:.85rem" onclick="resetAll()">Rebuild from words.js</button></div>
-  <h3 class="font-extrabold mt-5 mb-1">Your words</h3>
-  <ul class="space-y-2">${words.map(w=>`<li class="flex items-center gap-2 stk px-3 py-1" style="border-width:3px;border-radius:16px;box-shadow:0 0 0 3px #fff">${badge(w,1)}<span class="flex-1 min-w-0 text-sm font-bold break-words">${esc(w.pl)} <span class="opacity-60">→ ${esc(w.en)}</span></span><button onclick="del('${w.id}')" style="background:none;border:none;cursor:pointer" aria-label="Delete ${esc(w.pl)}">${ico('trash',22)}</button></li>`).join('')}</ul>
- </div></div>`}
-function closeBank(){document.getElementById('modal').innerHTML='';Q.cur=null;M.tiles=[];idx=0;St.cur=null;St.hist=[];if(mode==='quiz')nextQ();if(mode==='match')newMatch();render()}
+  <div class="mt-4 flex gap-2 flex-wrap"><button class="btn cream" style="font-size:.85rem" onclick="resetProg()">Reset progress</button><button class="btn cream" style="font-size:.85rem" onclick="resetAll()">Rebuild from words.js</button><button class="btn cream" style="font-size:.85rem" onclick="cleanDupes()">Clean Duplicates</button></div>
+  ${msgBox('tools')}
+  <h3 class="font-extrabold mt-5 mb-2">Your words <span class="text-sm opacity-70" id="wshow"></span></h3>
+  <input type="text" id="wq" placeholder="Search Polish or English" value="${esc(bankQ)}" oninput="bankQ=this.value;renderList()" aria-label="Search words">
+  <div class="flex gap-2 flex-wrap mt-2 mb-3" id="wpills"></div>
+  <ul class="wlist" id="wlist"></ul>
+ </div></div>`;renderPills();renderList()}
+function closeBank(){bankMsg='';bankQ='';bankLv=0;editId=null;document.getElementById('modal').innerHTML='';Q.cur=null;M.tiles=[];idx=0;St.cur=null;St.hist=[];if(mode==='quiz')nextQ();if(mode==='match')newMatch();render()}
 function addWords(){
- const rows=document.getElementById('paste').value.split(/\r?\n/).map(r=>r.trim()).filter(Boolean);let n=0;
- rows.forEach(r=>{const p=(r.includes('\t')?r.split('\t'):r.includes('|')?r.split('|'):r.split(';')).map(s=>s.trim());
-  if(p.length<2||!p[0]||!p[1])return;if(words.some(w=>w.pl.toLowerCase()===p[0].toLowerCase()))return;
-  removed=removed.filter(x=>x!==norm(p[0]));words.push({id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),pl:p[0],en:p[1],ex:p.slice(2).join(' | '),lv:1});n++});
- save();openBank();toast(n?`Added ${n} sweet word${n>1?'s':''}!`:'No new rows found. Use: Polish | English | Example')}
-function del(id){if(words.length<=2)return toast('Keep at least 2 words');const g=words.find(w=>w.id===id);if(g&&!removed.includes(norm(g.pl)))removed.push(norm(g.pl));words=words.filter(w=>w.id!==id);save();openBank()}
+ const text=document.getElementById('paste').value;
+ const rows=text.split(/\r?\n/).map(r=>r.trim()).filter(r=>r&&!r.startsWith('//')&&!r.startsWith('#'));
+ const parsed=parseRows(text),have=new Set(words.map(w=>norm(w.pl)));let n=0,d=0;
+ parsed.forEach(r=>{const k=norm(r.pl);if(have.has(k)){d++;return}have.add(k);removed=removed.filter(x=>x!==k);words.push({id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),pl:r.pl,en:r.en,ex:r.ex,lv:1});n++});
+ const bad=rows.length-parsed.length;
+ bankMsgAt='add';bankMsg=!rows.length?'Paste some rows first.':[`Added ${n} new word${n===1?'':'s'}`,`Skipped ${d} duplicate${d===1?'':'s'}`].concat(bad?[`${bad} line${bad===1?'':'s'} couldn\u2019t be read (use Polish | English | sentence)`]:[]).join(' \u2022 ');
+ if(n)save();openBank(true)}
+function del(id){if(words.length<=2)return toast('Keep at least 2 words');const g=words.find(w=>w.id===id);if(g&&!removed.includes(norm(g.pl)))removed.push(norm(g.pl));words=words.filter(w=>w.id!==id);save();refreshBank()}
 function resetProg(){if(confirm('Reset every word back to Raw Dough?')){words.forEach(w=>w.lv=1);save();openBank()}}
 function resetAll(){if(confirm('Rebuild your bank from words.js? Mastered progress will be cleared.')){words=[];removed=[];mergeList();save();openBank()}}
 function exportJ(){const b=new Blob([JSON.stringify({app:'paczek-pals',version:3,words,removed},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='paczek-pals-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function importJ(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result),list=Array.isArray(d)?d:d.words;
-  if(!Array.isArray(list))throw 0;const clean=list.filter(w=>w&&w.pl&&w.en).map((w,i)=>({id:String(w.id||'i'+i+Date.now()),pl:String(w.pl),en:String(w.en),ex:String(w.ex||''),lv:(w.lv>=1&&w.lv<=4)?Math.round(w.lv):(w.m?4:1)}));
+  if(!Array.isArray(list))throw 0;const clean=list.filter(w=>w&&w.pl&&w.en).map((w,i)=>({id:String(w.id||'i'+i+Date.now()),pl:String(w.pl),en:String(w.en),ex:String(w.ex||''),ed:!!w.ed,lv:(w.lv>=1&&w.lv<=4)?Math.round(w.lv):(w.m?4:1)}));
   if(clean.length<2)throw 0;words=clean;removed=Array.isArray(d.removed)?d.removed:[];save();openBank();toast(`Imported ${clean.length} words`)}catch(e){toast('That file is not a valid backup')}};r.readAsText(f);inp.value=''}
 
 if('speechSynthesis' in window)speechSynthesis.getVoices();
 render();
-if(hadSaved&&mergedCount)toast(`Added ${mergedCount} new word${mergedCount>1?'s':''} from your list`);
+if(hadSaved&&(mergedCount||updatedCount)){const b=[];if(mergedCount)b.push(`Added ${mergedCount} new word${mergedCount>1?'s':''}`);if(updatedCount)b.push(`updated ${updatedCount} sentence${updatedCount>1?'s':''}`);toast(b.join(' • ')+' from your list')}
 </script>
 </body>
 </html>
