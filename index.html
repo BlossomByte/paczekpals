@@ -149,8 +149,8 @@ textarea,input[type=text]{border:4px solid var(--plum);border-radius:18px;width:
 
 /* ---- single-row header, pull-tab drawer, mascot bubble ---- */
 .hide-sm{display:none}.lbl{display:none}.nav.act .lbl{display:inline}
-@media(min-width:640px){.hide-sm{display:block}}
-@media(min-width:440px){.lbl{display:inline}}
+@media(min-width:1100px){.hide-sm{display:block}}
+@media(min-width:900px){.lbl{display:inline}}
 header .nav{flex:0 0 auto;padding:.3rem .75rem;min-height:46px;font-size:.95rem}
 .dtab{display:inline-flex;align-items:center;gap:.35rem;margin-right:10px;margin-bottom:-2px;padding:.2rem .8rem .35rem;background:#E8F7FF;border:3px solid var(--plum);border-bottom:none;border-radius:16px 16px 0 0;font-weight:700;font-size:.85rem;cursor:pointer;color:var(--plum);box-shadow:0 -3px 0 #fff;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .dtab:hover{transform:translateY(-2px)}.dtab:active{transform:translateY(2px)}
@@ -233,6 +233,18 @@ header{flex-wrap:wrap}
 .shiftpill .sst{display:inline-flex;align-items:center;gap:.1rem;font-size:.8rem;margin-left:.15rem;opacity:.85}
 @media(max-width:767px){.shiftwrap{order:3;flex-basis:100%;justify-content:center}.shiftpill{min-height:34px;font-size:.82rem}}
 .blank{background:#fff;border:3px dashed var(--plum);border-radius:10px;padding:0 .4rem;white-space:nowrap}
+
+/* ---- Phase 8: missing utilities, header fit, goal input ---- */
+.justify-end{justify-content:flex-end}.mb-4{margin-bottom:1rem}.my-3{margin-top:.75rem;margin-bottom:.75rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}
+.grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}
+.goalin{width:4.2rem;border:3px solid var(--plum);border-radius:12px;padding:.2rem .3rem;font-size:.9rem;font-weight:800;background:#fff;text-align:center;color:var(--plum)}
+@media(min-width:768px){#wrap{max-width:62rem}#app.narrow{max-width:36rem;margin-left:auto;margin-right:auto}}
+
+/* ---- Sound button + volume ---- */
+.sndbtn{width:40px;height:40px;margin-left:8px;padding:0;border-radius:999px;border:3px solid var(--plum);background:var(--cream);box-shadow:0 0 0 3px #fff,0 3px 0 var(--plum);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s}
+.sndbtn:active{transform:translateY(2px)}.sndbtn.off{background:#EBDFEA}.sndbtn:focus-visible{outline:3px dashed var(--red);outline-offset:2px}
+.vol{accent-color:#4A2545;width:100%;height:26px;cursor:pointer}
+@media(max-width:767px){.sndbtn{width:34px;height:34px}}
 </style>
 </head>
 <body>
@@ -241,7 +253,7 @@ header{flex-wrap:wrap}
   <span class="die bob shrink-0" id="logo"></span>
   <h1 class="hide-sm text-2xl font-extrabold leading-none shrink-0" style="text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff">Pączek Pals</h1>
   <nav class="flex gap-2 flex-1 justify-end" id="tabs" aria-label="Main"></nav>
-  <div class="shiftwrap"><span id="shift" class="shiftpill"></span></div>
+  <div class="shiftwrap"><span id="shift" class="shiftpill"></span><button id="snd" class="sndbtn" onclick="toggleSound()" aria-label="Sound on or off"></button></div>
  </header>
  <main id="app"></main>
 </div>
@@ -297,6 +309,7 @@ study:'<path d="M4 17c0-4 3.5-6 8-6s8 2 8 6H4z" fill="#FFFDF9"/><path d="M6 11c-
 quiz:'<path d="M7 20v-5.5a4 4 0 0 1-2-3.5 4 4 0 0 1 3.6-4A4 4 0 0 1 12 4a4 4 0 0 1 3.4 3 4 4 0 0 1 3.6 4 4 4 0 0 1-2 3.5V20z" fill="#FFFDF9"/><path d="M7 17h10"/><path d="M10.6 10.2a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M12 14.4h.01"/>',
 forms:'<circle cx="12" cy="12" r="3.4" fill="#FFE599"/><path d="M5 9c3.5-5 10.5-5 14 0M19 15c-3.5 5-10.5 5-14 0M16.8 6.4l2.4 2.4-3.3 1M7.2 17.6l-2.4-2.4 3.3-1"/>',
 shift:'<path d="M6.5 12.5l1.4 7h8.2l1.4-7z" fill="#B5EAD7"/><path d="M5 12.5c-.6-4.3 3-6.3 7-6.3s7.6 2 7 6.3z" fill="#FFB5E8"/><circle cx="12" cy="4.4" r="1.5" fill="#FF6B6B" stroke-width="1.5"/>',
+speakeroff:'<path d="M3 10h4l5-4v12l-5-4H3z" fill="#E6DAE4"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
 gear:'<circle cx="12" cy="12" r="3.4" fill="#FFE599"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/>',
 chev:'<path d="M6 9l6 6 6-6" stroke-width="3"/>',
 match:'<circle cx="8.5" cy="13" r="4.5" fill="#FFE599"/><path d="M5 12q3.5-3 7 0" fill="#FFB5E8"/><circle cx="15.5" cy="11" r="4.5" fill="#FFD6A5"/><path d="M12 10q3.5-3 7 0" fill="#B5EAD7"/>',
@@ -336,13 +349,13 @@ mergedCount=mergeList();save();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
-function say(t){if(!('speechSynthesis' in window))return toast('No speech on this browser');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').toLowerCase().startsWith('pl'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function say(t){sfx.duck();if(!('speechSynthesis' in window))return toast('No speech on this browser');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').toLowerCase().startsWith('pl'));if(v)u.voice=v;speechSynthesis.speak(u)}
 function sayEx(id){const w=words.find(x=>x.id===id);say(w.ex.replace(/\s*\(.*\)\s*$/,'')||w.pl)}
 function pops(n=14,set=['star','heart','sparkle']){for(let i=0;i<n;i++){const e=document.createElement('div');e.className='pop';e.innerHTML=ico(set[i%set.length],32);e.style.left=(10+Math.random()*80)+'vw';e.style.top=(45+Math.random()*30)+'vh';e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.setProperty('--r',(Math.random()*120-60)+'deg');e.style.animationDelay=Math.random()*.25+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1600)}}
 function toast(m){const t=document.createElement('div');t.className='toast';t.style.transform=`translateX(-50%) rotate(${Math.random()<.5?-1.5:1.5}deg)`;t.innerHTML=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 const splitEx=ex=>{const m=ex.match(/^(.*?)\s*\((.*)\)\s*$/);return m?[m[1],m[2]]:[ex,'']};
 
-const TK='paczekPals.prefs';let pref={theme:'Paczka Pączków',dir:'pl',pal:'paczek',qmode:'word'};
+const TK='paczekPals.prefs';let pref={theme:'Paczka Pączków',dir:'pl',pal:'paczek',qmode:'word',goal:15,fkind:'mixed',sound:true,vol:.35};
 try{Object.assign(pref,JSON.parse(localStorage.getItem(TK)))}catch(e){}
 if(pref.theme==='Pączek Box')pref.theme='Paczka Pączków';
 const savePref=()=>{try{localStorage.setItem(TK,JSON.stringify(pref))}catch(e){}};
@@ -360,11 +373,11 @@ function setTheme(t){t=String(t).trim();if(!t)return toast('Type a name first');
 function closeTheme(){document.getElementById('modal').innerHTML='';render()}
 let mode='study',idx=0,flipped=false;
 let Q={streak:0,best:0,bento:[],cur:null,answered:false};
-let M={tiles:[],sel:null,found:0,total:0,order:[]};
+let M={tiles:[],sel:null,found:0,total:0,order:[]},matchN=0;
 
 function tabs(){document.getElementById('tabs').innerHTML=[['study','Study'],['quiz','Quiz'],['match','Match'],['forms','Forms']].map(([k,l])=>`<button class="nav ${mode===k?'act':''}" aria-label="${l}" onclick="go('${k}')">${ico(k,22)}<span class="lbl">${l}</span></button>`).join('')+`<button class="nav" aria-label="Words" onclick="openBank()">${ico('words',22)}<span class="lbl">Words</span></button>`}
 function go(m){mode=m;if(m==='quiz'&&!Q.cur)nextQ();if(m==='match'&&!M.tiles.length)newMatch();if(m==='forms'&&!FM.cur)nextForm();render()}
-function render(){document.getElementById('wrap').classList.toggle('wide',mode==='study'||mode==='quiz');tabs();renderShift();document.getElementById('app').innerHTML={study:viewStudy,quiz:viewQuiz,match:viewMatch,forms:viewForms}[mode]()}
+function render(){document.getElementById('wrap').classList.toggle('wide',mode==='study'||mode==='quiz');tabs();renderShift();renderSnd();document.getElementById('app').className=(mode==='match'||mode==='forms')?'narrow':'';document.getElementById('app').innerHTML={study:viewStudy,quiz:viewQuiz,match:viewMatch,forms:viewForms}[mode]()}
 
 /* Clear Color-Coded Rank Pills with Short Labels */
 const LV=[null,{n:'Raw Dough',s:'Raw',i:'dough',c:'#FFE599'},{n:'Rising',s:'Rising',i:'rise',c:'#C7F0FF'},{n:'Baked',s:'Baked',i:'baked',c:'#FFD6A5'},{n:'Glazed Master',s:'Master',i:'glazed',c:'#FFB5E8'}];
@@ -372,11 +385,14 @@ const WT=[0,3,2,1,.25];
 const badge=(w,sm,deg)=>`<span class="inline-flex items-center gap-1 shrink-0 font-extrabold ${sm?'text-xs px-2':'text-sm px-3'} py-0.5" style="background:${LV[w.lv].c};border:3px solid var(--plum);border-radius:999px;box-shadow:0 0 0 3px #fff,0 3px 5px rgba(74,37,69,.2);white-space:nowrap;transform:rotate(${deg||0}deg)">${ico(LV[w.lv].i,sm?15:18)} L${w.lv} ${LV[w.lv].n}</span>`;
 const pool=()=>pref.cram?words.filter(w=>w.lv<=2):words;
 function pickW(list,avoid){const c=list.length>1?list.filter(w=>w.id!==avoid):list;let r=Math.random()*c.reduce((a,w)=>a+WT[w.lv],0);for(const w of c){r-=WT[w.lv];if(r<=0)return w}return c[c.length-1]}
-function lvl(w,d){const o=w.lv;w.lv=Math.max(1,Math.min(4,o+d));save();return[o,w.lv]}
+function lvl(w,d){const o=w.lv;w.lv=Math.max(1,Math.min(4,o+d));save();if(w.lv===4&&o<4)sfx.ev('glaze',3);return[o,w.lv]}
 const lvMsg=(o,n,d)=>o===n?(d>0?'Already a Glazed Master!':'Already Raw Dough'):`${ico(LV[o].i,18)} → ${ico(LV[n].i,18)} ${LV[n].n}`;
 const PALS=[['paczek','Pączek'],['pierog','Pieróg'],['piernik','Piernik'],['jagodzianka','Jagodzianka'],['sernik','Sernik'],['makowiec','Makowiec']];
 if(!PALS.some(p=>p[0]===pref.pal))pref.pal='paczek';
 if(pref.qmode!=='sentence')pref.qmode='word';
+if(!(pref.goal>=1&&pref.goal<=200))pref.goal=15;
+if(!['mixed','nouns','verbs'].includes(pref.fkind))pref.fkind='mixed';
+pref.sound=pref.sound!==false;if(!(pref.vol>=0&&pref.vol<=1))pref.vol=.35;
 const PAL_CHEERS={
  pierog:['Lepimy słówka! Let\u2019s fold words!','Dobrze zawinięte! Nicely folded!','Pyszna robota! Tasty work!'],
  piernik:['Słodko jak piernik!','Pachnie sukcesem! Smells like success!','Toruńska klasa! Top-class!'],
@@ -392,7 +408,7 @@ function panelInner(){
   return `<h3 class="font-extrabold flex items-center gap-2 mb-2">${ico('gear',20)} Deck Options</h3>
    <div class="progress"><p class="text-xs font-bold opacity-70 mb-1">Your progress</p>${rows}</div>
    <button class="pill w-full mt-3 ${pref.cram?'act':''}" aria-pressed="${!!pref.cram}" onclick="setCram()">${ico('dough',18)} Cram Tough: ${pref.cram?'ON':'OFF'}</button>
-   ${dirBar()}${buddyPicker()}`}
+   ${dirBar()}${buddyPicker()}${goalPicker()}${soundPicker()}`}
 function layout(stage){
  const dl=pref.dir==='pl'?'PL → EN':pref.dir==='en'?'EN → PL':'Mix';
  const aside=`<aside id="panel" class="sidebar stk p-4 ${panelOpen?'open':''}" style="background:#E8F7FF;border-width:3px" role="dialog" aria-label="Deck options">${panelInner()}</aside>`;
@@ -415,7 +431,7 @@ let St={cur:null,hist:[]};
 function curCard(){const p=pool();if(!p.length)return null;let w=words.find(x=>x.id===St.cur);if(!w){w=pickW(p,null);St.cur=w.id}return w}
 function nextCard(){const p=pool();if(!p.length)return;const w=pickW(p,St.cur);if(St.cur)St.hist=[...St.hist,St.cur].slice(-30);St.cur=w.id;flipped=false;frontTxt=null;backTxt='';render()}
 function prevCard(){const id=St.hist.pop();if(id&&words.some(x=>x.id===id)){St.cur=id;flipped=false;frontTxt=null;backTxt='';render()}}
-function rate(d){const w=words.find(x=>x.id===St.cur);if(!w)return;const[o,n]=lvl(w,d);countCard();if(d>0)pops(n>o?12:5);toast(lvMsg(o,n,d));nextCard()}
+function rate(d){const w=words.find(x=>x.id===St.cur);if(!w)return;const[o,n]=lvl(w,d);countCard();sfx.ev(d>0?'good':'soft',2);if(d>0)pops(n>o?12:5);toast(lvMsg(o,n,d));nextCard()}
 function viewStudy(){
  const w=curCard();
  if(!w)return layout(noCram());
@@ -423,7 +439,7 @@ function viewStudy(){
  const pb='btn pink inline-flex items-center justify-center gap-2 min-w-[132px] py-2 px-5';
  const ft=frontTxt||(fe?PROMPTS[0]:PROMPTS[1]);
  const head=(s,t)=>`<div class="die absolute top-3 left-3 bob" id="mascot${s}" role="button" aria-label="Cheer me up" style="cursor:pointer;z-index:2" onclick="event.stopPropagation();cheerUp('${s}')">${ART[pref.pal](50)}</div><div class="bubble bubin" id="bub${s}" role="button" onclick="event.stopPropagation();cheerUp('${s}')">${esc(t)}</div><div class="absolute top-3 right-3">${badge(w,1)}</div>`;
- return layout(`<div class="scene"><div class="flip ${flipped?'on':''} ${tall?'tall':''}" id="fc" onclick="flipped=!flipped;this.classList.toggle('on')" role="button" aria-label="Flip card">
+ return layout(`<div class="scene"><div class="flip ${flipped?'on':''} ${tall?'tall':''}" id="fc" onclick="flipped=!flipped;this.classList.toggle('on');sfx.ev('flip',1)" role="button" aria-label="Flip card">
   <div class="face stk" style="background:var(--yellow);padding-top:78px">${head('F',ft)}
    <div class="flex items-center justify-center gap-2 flex-wrap max-w-full"><div class="text-4xl sm:text-5xl font-extrabold break-words max-w-full">${esc(from)}</div>${fe?'':gpill(w)}</div>
    <p class="text-sm font-bold mt-3 opacity-70 flex items-center gap-1">${ico('sparkle',16)} tap to flip</p>
@@ -473,14 +489,14 @@ const visitorFor=n=>VISITORS.filter(v=>n>=v[0]).pop()||null;
 const vToast=(v,t)=>`${ART[v[1]](26)} <span>${v[2]} ${t}</span>`;
 function answer(id){
  if(Q.answered)return;Q.answered=true;Q.cur.pick=id;countCard();
- const ok=id===Q.cur.w.id,[lo,ln]=lvl(Q.cur.w,ok?1:-1);Q.cur.chg=lvMsg(lo,ln,ok?1:-1);
+ const ok=id===Q.cur.w.id,[lo,ln]=lvl(Q.cur.w,ok?1:-1);Q.cur.chg=lvMsg(lo,ln,ok?1:-1);sfx.ev(ok?'good':'bad',2);
  if(ok){Q.streak++;Q.best=Math.max(Q.best,Q.streak);Q.bento.push(1);pops();
-  const vis=VISITORS.find(v=>v[0]===Q.streak);if(vis){Q.arrive=true;toast(vToast(vis,'stopped by to cheer you on!'));pops(20)}
-  if(Q.bento.length>=8){render();pops(30);setTimeout(()=>toast(pref.theme+' is full! Fresh start'),vis?2300:0);setTimeout(()=>{Q.bento=[];render()},1800);return}}
+  const vis=VISITORS.find(v=>v[0]===Q.streak);if(vis){Q.arrive=true;toast(vToast(vis,'stopped by to cheer you on!'));pops(20);sfx.ev('visitor:'+vis[1],5)}
+  if(Q.bento.length>=8){render();pops(30);setTimeout(()=>{toast(pref.theme+' is full! Fresh start');sfx.ev('jingle',6)},vis?2300:0);setTimeout(()=>{Q.bento=[];render()},1800);return}}
  else{const gone=visitorFor(Q.streak);if(gone)toast(vToast(gone,'waved goodbye! Build a 3 streak to invite a friend back.'));Q.streak=0}
  render()}
 function newMatch(){
- const src=pool().length>=2?pool():words,pick=shuf(src).slice(0,Math.min(5,src.length));M.total=pick.length;M.found=0;M.sel=null;M.order=[];
+ const src=pool().length>=2?pool():words,pick=shuf(src).slice(0,Math.min(5,src.length));M.total=pick.length;M.found=0;M.sel=null;M.order=[];matchN=0;
  M.tiles=shuf(pick.flatMap(w=>[{k:w.id+'p',id:w.id,t:w.pl,pl:1},{k:w.id+'e',id:w.id,t:w.en,pl:0}]))}
 function viewMatch(){
  const fin=M.found===M.total;
@@ -494,11 +510,45 @@ function tapTile(k){
  if(!M.sel){M.sel=t;return render()}
  if(M.sel.k===k){M.sel=null;return render()}
  const a=M.sel;M.sel=null;
- if(a.id===t.id&&a.pl!==t.pl){a.done=t.done=true;M.found++;M.order.unshift(a.id);countCard();{const w=words.find(x=>x.id===a.id);if(w){const[lo,ln]=lvl(w,1);toast(lvMsg(lo,ln,1))}}pops(8);render();if(M.found===M.total)pops(30)}
- else{{const w=words.find(x=>x.id===a.id);if(w)lvl(w,-1)}render();[a.k,k].forEach(x=>{const e=document.getElementById('t-'+x);e&&e.classList.add('shake')});}}
+ if(a.id===t.id&&a.pl!==t.pl){a.done=t.done=true;M.found++;M.order.unshift(a.id);countCard();sfx.ev('match:'+matchN,2);matchN++;{const w=words.find(x=>x.id===a.id);if(w){const[lo,ln]=lvl(w,1);toast(lvMsg(lo,ln,1))}}pops(8);render();if(M.found===M.total)pops(30)}
+ else{{const w=words.find(x=>x.id===a.id);if(w)lvl(w,-1)}matchN=0;sfx.ev('bad',2);render();[a.k,k].forEach(x=>{const e=document.getElementById('t-'+x);e&&e.classList.add('shake')});}}
 
+/* ---------- Sound effects: 100% synthesized with the Web Audio API (no audio files, nothing copyrighted) ---------- */
+const soundOn=()=>pref.sound!==false;
+const sfx=(()=>{let ctx=null,out=null,noise=null,pend=null,pt=0,duckT=0,fl=0;
+ const vol=()=>soundOn()?Math.pow(pref.vol,2)*.55:0;
+ function init(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;try{ctx=new C()}catch(e){return false}
+  out=ctx.createGain();out.gain.value=vol();out.connect(ctx.destination);const n=ctx.sampleRate;noise=ctx.createBuffer(1,n,n);const d=noise.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}
+  if(ctx.state==='suspended')ctx.resume();return true}
+ const rp=()=>1+(Math.random()-.5)*.08;
+ function tone(f,t,dur,o={}){const{type='sine',g=.4,a=.006,bend=0,partial=0,pg=.25}=o,osc=ctx.createOscillator(),e=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(f,t);if(bend)osc.frequency.exponentialRampToValueAtTime(Math.max(40,f*bend),t+dur);
+  e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(g,t+a);e.gain.exponentialRampToValueAtTime(.0001,t+dur);osc.connect(e);e.connect(out);osc.start(t);osc.stop(t+dur+.02);
+  if(partial)tone(f*partial,t,dur*.45,{g:g*pg,a})}
+ function hiss(t,dur,o={}){const{f=2000,f2=0,q=1,g=.15}=o,s=ctx.createBufferSource(),b=ctx.createBiquadFilter(),e=ctx.createGain();s.buffer=noise;b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(g,t+.01);e.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(b);b.connect(e);e.connect(out);s.start(t,Math.random()*.4);s.stop(t+dur+.02)}
+ const V={
+  flip(t){const r=rp();if(fl++%2)hiss(t,.14,{f:1600*r,f2:3400*r,q:.9,g:.16});else tone(380*r,t,.09,{g:.3,bend:2.4})},
+  good(t){const r=rp();tone(659*r,t,.2,{g:.3,partial:3,type:'triangle'});tone(880*r,t+.1,.3,{g:.3,partial:3,type:'triangle'})},
+  bad(t){const r=rp();tone(190*r,t,.14,{g:.5,bend:.62});hiss(t,.03,{f:900,q:2,g:.12})},
+  soft(t){const r=rp();tone(300*r,t,.09,{g:.28,bend:.8});hiss(t,.02,{f:1400,q:2,g:.06})},
+  match(t,n){const r=Math.pow(2,Math.min(n,7)/12)*rp();[2350,3480,4720].forEach((f,i)=>tone(f*r,t,.22-.05*i,{g:.16/(i+1)}))},
+  glaze(t){tone(1568,t,.18,{g:.16});tone(2093,t+.07,.22,{g:.14})},
+  tile(t){const r=rp();hiss(t,.035,{f:1300*r,q:3,g:.2});tone(520*r,t,.05,{g:.16,bend:.7})},
+  jingle(t){[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.12,.28,{g:.28,partial:3,pg:.2,type:'triangle'}));tone(2093,t+.55,.9,{g:.18,partial:1.5,pg:.5})},
+  visitor(t,k){const M={pierog:[523,659,784],jagodzianka:[659,880,784],sernik:[440,523,659],makowiec:[784,988,1175]}[k]||[523,659,784],gap=k==='sernik'?.16:.12;
+   M.forEach((f,i)=>tone(f,t+i*gap,.3,{g:.28,partial:3,pg:.2,type:k==='sernik'?'sine':'triangle'}));if(k==='makowiec')tone(2349,t+.36,.4,{g:.12})}};
+ function play(name){if(!soundOn()||pref.vol<=0||!init())return;const[k,a]=name.split(':');if(V[k])V[k](ctx.currentTime+.01,k==='match'?+a:a)}
+ function ev(name,pri,delay=0){if(!soundOn())return;const go=()=>{if(!pend||pri>pend.pri)pend={name,pri};if(!pt)pt=setTimeout(()=>{const p=pend;pend=null;pt=0;if(p)play(p.name)},30)};delay?setTimeout(go,delay):go()}
+ function duck(){if(!ctx)return;const t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(0,t,.03);clearTimeout(duckT);duckT=setTimeout(()=>out.gain.setTargetAtTime(vol(),ctx.currentTime,.1),1500)}
+ function applyVol(){if(ctx){out.gain.cancelScheduledValues(ctx.currentTime);out.gain.setValueAtTime(vol(),ctx.currentTime)}}
+ return{ev,duck,applyVol,unlock:init,preview:()=>play('good'),tile:()=>ev('tile',1)}})();
+function setVol(v){pref.vol=Math.max(0,Math.min(1,Number(v)/100));savePref();sfx.applyVol();const e=document.getElementById('volv');if(e)e.textContent=Math.round(pref.vol*100)+'%'}
+function toggleSound(){pref.sound=!soundOn();savePref();sfx.applyVol();render();if(soundOn())sfx.preview()}
+function renderSnd(){const b=document.getElementById('snd');if(!b)return;const on=soundOn();b.className='sndbtn'+(on?'':' off');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Sound on. Tap to mute':'Sound off. Tap to turn on');b.title=on?'Sound: ON':'Sound: OFF';b.innerHTML=ico(on?'speaker':'speakeroff',22)}
+const soundPicker=()=>`<p class="text-xs font-bold opacity-70 mt-3 mb-1">Sound</p><button class="pill pillS w-full ${soundOn()?'act':''}" aria-pressed="${soundOn()}" onclick="toggleSound()">${ico(soundOn()?'speaker':'speakeroff',16)} Sound: ${soundOn()?'ON':'OFF'}</button><div class="flex items-center gap-2 mt-1"><span class="text-xs font-bold">Volume</span><input class="vol" type="range" min="0" max="100" step="5" value="${Math.round(pref.vol*100)}" oninput="setVol(this.value)" onchange="sfx.preview()" aria-label="Volume"><span id="volv" class="text-xs font-bold" style="min-width:2.4rem;text-align:right">${Math.round(pref.vol*100)}%</span></div>`;
+document.addEventListener('pointerdown',()=>sfx.unlock(),{capture:true,once:true});
 /* ---------- Today's Shift (no timers, just a gentle daily count) ---------- */
-const SHIFT_GOAL=15,SK='paczekPals.shift';
+const SK='paczekPals.shift',GOAL_PRESETS=[10,15,20,30];
 let SH={days:{},streak:0,last:''};
 try{Object.assign(SH,JSON.parse(localStorage.getItem(SK)))}catch(e){}
 const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -506,13 +556,16 @@ const ydkey=()=>{const y=new Date();y.setDate(y.getDate()-1);return dkey(y)};
 const saveSH=()=>{try{localStorage.setItem(SK,JSON.stringify(SH))}catch(e){}};
 const shiftCount=()=>SH.days[dkey()]||0;
 const shiftStreak=()=>SH.last===dkey()||SH.last===ydkey()?SH.streak:0;
-function renderShift(){const el=document.getElementById('shift');if(!el)return;const n=shiftCount(),done=n>=SHIFT_GOAL,st=shiftStreak();
- el.className='shiftpill'+(done?' done':'');el.setAttribute('role','status');el.setAttribute('aria-label',`Today\u2019s shift: ${Math.min(n,SHIFT_GOAL)} of ${SHIFT_GOAL} cards${st?`, ${st} day streak`:''}`);
- el.innerHTML=`${ico('shift',22)}<span>Shift: ${Math.min(n,SHIFT_GOAL)}/${SHIFT_GOAL}</span>${st?`<span class="sst" title="Days in a row">${ico('flame',14)}${st}</span>`:''}`}
-function countCard(){const k=dkey(),n=(SH.days[k]||0)+1;SH.days[k]=n;
+const shiftGoal=()=>pref.goal||15;
+function renderShift(){const el=document.getElementById('shift');if(!el)return;const G=shiftGoal(),n=shiftCount(),done=n>=G,st=shiftStreak();
+ el.className='shiftpill'+(done?' done':'');el.setAttribute('role','status');el.setAttribute('aria-label',`Today\u2019s shift: ${Math.min(n,G)} of ${G} cards${st?`, ${st} day streak`:''}`);
+ el.innerHTML=`${ico('shift',22)}<span>Shift: ${Math.min(n,G)}/${G}</span>${st?`<span class="sst" title="Days in a row">${ico('flame',14)}${st}</span>`:''}`}
+function checkShift(){const k=dkey();if(shiftCount()>=shiftGoal()&&SH.last!==k){SH.streak=SH.last===ydkey()?SH.streak+1:1;SH.last=k;pops(30);setTimeout(()=>{toast(`${ico('sparkle',22)} <span>Shift Complete!${SH.streak>1?' \u2022 '+SH.streak+' day streak':''}</span>`);sfx.ev('jingle',6)},2300)}}
+function countCard(){const k=dkey();SH.days[k]=(SH.days[k]||0)+1;
  const keep=Object.keys(SH.days).sort().slice(-60);Object.keys(SH.days).forEach(d=>{if(!keep.includes(d))delete SH.days[d]});
- if(n===SHIFT_GOAL&&SH.last!==k){SH.streak=SH.last===ydkey()?SH.streak+1:1;SH.last=k;pops(30);setTimeout(()=>toast(`${ico('sparkle',22)} <span>Shift Complete!${SH.streak>1?' \u2022 '+SH.streak+' day streak':''}</span>`),2300)}
- saveSH();renderShift()}
+ checkShift();saveSH();renderShift()}
+function setGoal(v){const n=Math.round(Number(v));if(!(n>=1))return toast('Pick a goal of 1 or more');pref.goal=Math.min(200,n);savePref();checkShift();saveSH();renderShift();render()}
+const goalPicker=()=>{const g=shiftGoal();return `<p class="text-xs font-bold opacity-70 mt-3 mb-1">Daily Shift Goal</p><div class="flex gap-2 flex-wrap items-center">${GOAL_PRESETS.map(n=>`<button class="pill pillS ${g===n?'act':''}" aria-pressed="${g===n}" onclick="setGoal(${n})">${n}</button>`).join('')}<input class="goalin" type="number" min="1" max="200" inputmode="numeric" value="${g}" aria-label="Custom daily goal" onchange="setGoal(this.value)"></div>`};
 /* ---------- grammar (4th column) + Forms game ---------- */
 const GEN={M:{p:'ten',n:'Masculine',c:'#C7F0FF'},F:{p:'ta',n:'Feminine',c:'#FFB5E8'},N:{p:'to',n:'Neuter',c:'#FFE599'},Pl:{p:'te',n:'Plural only',c:'#B5EAD7'}};
 const KEYS={'ja':'ja','ty':'ty','on':'on','ona':'on','ono':'on','on/ona':'on','on/ona/ono':'on','my':'my','wy':'wy','oni':'oni','one':'oni','oni/one':'oni'};
@@ -524,33 +577,46 @@ const gtag=w=>{const i=gramInfo(w);return !i?'':i.t==='noun'?gpill(w,1):`<span c
 const vbox=gi=>gi&&gi.t==='verb'?`<div class="vbox"><p class="text-xs font-extrabold opacity-70 mb-1">Verb Forms</p><div class="vgrid">${gi.f.map(x=>`<div class="vrow"><span class="vl">${esc(x.label)}</span><b>${esc(x.f)}</b><button class="ibtn" aria-label="Say ${esc(x.f)}" onclick="event.stopPropagation();say(${q(x.f)})">${SPEAKER}</button></div>`).join('')}</div></div>`:'';
 const en3=v=>/(s|x|z|ch|sh|o)$/.test(v)?v+'es':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+'s';
 const gpool=()=>words.filter(w=>gramInfo(w));
-let FM={cur:null,answered:false,pick:null,last:null};
+let FM={cur:null,answered:false,pick:null,last:null,chg:''};
+const fpool=()=>gpool().filter(w=>pref.fkind==='mixed'||gramInfo(w).t===(pref.fkind==='nouns'?'noun':'verb'));
 function nextForm(){
- FM.answered=false;FM.pick=null;FM.cur=null;const p=gpool();if(!p.length)return;
- const all=[...new Set(p.flatMap(w=>{const i=gramInfo(w);return i.t==='verb'?i.f.map(x=>x.f):[]}))];
- const cand=p.length>1?p.filter(x=>x.id!==FM.last):p;
- for(let t=0;t<30&&!FM.cur;t++){const w=cand[Math.random()*cand.length|0],i=gramInfo(w);
-  if(i.t==='noun'){FM.cur={w,type:'noun',ans:i.g,opts:shuf(['M','F','N','Pl']).map(g=>({k:g,t:GEN[g].p+' • '+GEN[g].n}))};break}
+ FM.answered=false;FM.pick=null;FM.cur=null;FM.chg='';const p=fpool();if(!p.length)return;
+ const all=[...new Set(gpool().flatMap(w=>{const i=gramInfo(w);return i.t==='verb'?i.f.map(x=>x.f):[]}))];
+ for(let t=0;t<30&&!FM.cur;t++){const w=pickW(p,FM.last),i=gramInfo(w);
+  if(i.t==='noun'){FM.cur={w,type:'noun',corr:i.g,opts:shuf(['M','F','N','Pl']).map(g=>({k:g,t:GEN[g].p}))};break}
+  if(i.f.length>=4&&Math.random()<.3){const set=shuf(i.f).slice(0,4),bad=set[Math.random()*4|0];
+   const cand=i.f.filter(x=>x!==bad&&x.f!==bad.f).map(x=>x.f),fresh=cand.filter(f=>!set.some(y=>y.f===f)),pl=fresh.length?fresh:cand;
+   if(pl.length){const wrong=pl[Math.random()*pl.length|0],order=x=>i.f.indexOf(x);
+    FM.cur={w,type:'wrong',info:i,corr:bad.label,fix:bad,opts:set.sort((a,b)=>order(a)-order(b)).map(x=>({k:x.label,t:x.label+' '+(x===bad?wrong:x.f)}))};break}}
   const x=i.f[Math.random()*i.f.length|0];let dis=[...new Set(i.f.map(y=>y.f).filter(f=>f!==x.f))];
   if(dis.length<3)dis=dis.concat(shuf(all.filter(f=>f!==x.f&&!dis.includes(f))));
   dis=shuf(dis).slice(0,3);if(dis.length<2)continue;
-  FM.cur={w,type:'verb',x,info:i,opts:shuf([x.f,...dis]).map(f=>({k:f,t:f}))}}
+  FM.cur={w,type:'verb',x,info:i,corr:x.f,opts:shuf([x.f,...dis]).map(f=>({k:f,t:f}))}}
  if(FM.cur)FM.last=FM.cur.w.id}
-function addTray(){Q.bento.push(1);pops();if(Q.bento.length>=8){pops(30);toast(pref.theme+' is full! Fresh start');setTimeout(()=>{Q.bento=[];render()},1800)}}
-function answerForm(i){const c=FM.cur;if(!c||FM.answered)return;FM.answered=true;FM.pick=i;countCard();if(c.opts[i].k===(c.type==='noun'?c.ans:c.x.f))addTray();render()}
+function addTray(d=0){Q.bento.push(1);pops();if(Q.bento.length>=8){pops(30);setTimeout(()=>{toast(pref.theme+' is full! Fresh start');sfx.ev('jingle',6)},d);setTimeout(()=>{Q.bento=[];render()},1800)}}
+function formResult(w,ok){const[lo,ln]=lvl(w,ok?1:-1);FM.chg=lvMsg(lo,ln,ok?1:-1);sfx.ev(ok?'good':'bad',2);
+ if(ok){Q.streak++;Q.best=Math.max(Q.best,Q.streak);const vis=VISITORS.find(v=>v[0]===Q.streak);if(vis){toast(vToast(vis,'stopped by to cheer you on!'));pops(20);sfx.ev('visitor:'+vis[1],5)}addTray(vis?2300:0)}
+ else{const gone=visitorFor(Q.streak);if(gone)toast(vToast(gone,'waved goodbye! Build a 3 streak to invite a friend back.'));Q.streak=0}}
+function answerForm(i){const c=FM.cur;if(!c||FM.answered)return;FM.answered=true;FM.pick=i;countCard();formResult(c.w,c.opts[i].k===c.corr);render()}
+function setFKind(k){pref.fkind=k;savePref();FM.cur=null;FM.last=null;nextForm();render()}
+const fkToggle=()=>`<div class="grid grid-cols-3 gap-2 mb-4" role="group" aria-label="Forms type">${[['mixed','Mixed'],['nouns','Nouns only'],['verbs','Verbs only']].map(([k,l])=>`<button class="pill pillS ${pref.fkind===k?'act':''}" aria-pressed="${pref.fkind===k}" onclick="setFKind('${k}')">${l}</button>`).join('')}</div>`;
 const emptyForms=()=>`<div class="stk p-6 text-center" style="background:var(--mint)"><div class="die inline-block bob">${ART.cupcake(100)}</div><h2 class="text-2xl font-extrabold mt-2">No grammar words yet</h2><p class="font-bold mb-2">Add a 4th column to a word in the Word Bank and it shows up here.</p><p class="text-sm font-bold mb-3 break-words"><code>Mąka | Flour | Dodaj mąkę. (Add the flour.) | F</code><br><code>Mieszać | To mix | … | ja: mieszam • ty: mieszasz</code></p><button class="btn pink" onclick="openBank()">Open Word Bank</button></div>`;
 function viewForms(){
  if(!gpool().length)return emptyForms();
- if(!FM.cur)nextForm();if(!FM.cur)return emptyForms();
- const c=FM.cur,w=c.w,gi=gramInfo(w),correct=c.type==='noun'?c.ans:c.x.f,ctext=c.type==='noun'?GEN[c.ans].p+' • '+GEN[c.ans].n:c.x.f;
- const ok=FM.answered&&c.opts[FM.pick].k===correct;
+ if(!FM.cur)nextForm();
+ if(!FM.cur){const L=pref.fkind==='nouns'?'nouns':pref.fkind==='verbs'?'verbs':'questions';return fkToggle()+`<div class="stk p-6 text-center" style="background:var(--mint)"><div class="die inline-block bob">${ART.cupcake(90)}</div><h2 class="text-2xl font-extrabold mt-2">No ${L} with grammar yet</h2><p class="font-bold mb-3">Add some in the Word Bank${pref.fkind==='mixed'?'.':', or switch back to Mixed.'}</p>${pref.fkind==='mixed'?`<button class="btn pink" onclick="openBank()">Open Word Bank</button>`:`<button class="btn pink" onclick="setFKind('mixed')">Mixed</button>`}</div>`}
+ const c=FM.cur,w=c.w,gi=gramInfo(w),A=FM.answered,ok=A&&c.opts[FM.pick].k===c.corr,sv=visitorFor(Q.streak);
+ const ctext=c.type==='noun'?GEN[c.corr].p+' ('+GEN[c.corr].n+')':c.type==='verb'?c.corr:c.fix.label+' '+c.fix.f;
  const slots=Array.from({length:8},(_,i)=>i<Q.bento.length?`<div class="slot f"><span>${ART.paczek(28,GL[i])}</span></div>`:`<div class="slot"></div>`).join('');
- let prompt;if(c.type==='noun')prompt=`Which goes with <b>${esc(w.pl)}</b> (${esc(w.en)})?`;else{const base=w.en.replace(/^to\s+/i,'');prompt=`How do you say: <b>${esc((PRON[c.x.k]||c.x.label)+' '+(c.x.k==='on'?en3(base):base))}</b> (${esc(c.x.label)} + ${esc(w.pl)})?`}
+ let label='Fill in the blank (Odmiana)',prompt;
+ if(c.type==='noun')prompt=`<span class="blank"${A?' style="background:var(--mint)"':''}>${A?esc(GEN[c.corr].p):'_____'}</span> ${esc(w.pl.toLowerCase())}<p class="text-sm font-bold mt-1">(${esc(w.en)})</p>`;
+ else if(c.type==='wrong'){label='Spot the mistake (Odmiana)';prompt=`Which form is wrong?<p class="text-sm font-bold mt-1">${esc(w.pl)} (${esc(w.en)})</p>`}
+ else{label='Forms (Odmiana)';const base=w.en.replace(/^to\s+/i,'');prompt=`How do you say: <b>${esc((PRON[c.x.k]||c.x.label)+' '+(c.x.k==='on'?en3(base):base))}</b> (${esc(c.x.label)} + ${esc(w.pl)})?`}
  const [pe,ee]=splitEx(w.ex);
- return `<div class="stk p-3 mb-4" style="background:var(--pink)"><div class="flex items-center gap-2 font-extrabold mb-2"><span class="die">${ART.paczek(34)}</span>${esc(pref.theme)}</div><div class="grid grid-cols-8 gap-2">${slots}</div></div>
- <div class="stk p-5 text-center" style="background:var(--yellow)"><p class="text-sm font-bold opacity-70">Forms (Odmiana)</p><div class="text-2xl font-extrabold my-2 break-words" style="line-height:1.25">${prompt}</div></div>
- <div class="grid grid-cols-2 gap-4 mt-5">${c.opts.map((o,i)=>`<button class="opt ${FM.answered?(o.k===correct?'ok':(i===FM.pick?'no':'')):''}" ${FM.answered?'disabled':''} onclick="answerForm(${i})">${esc(o.t)}</button>`).join('')}</div>
- ${FM.answered?`<div class="text-center mt-5"><p class="font-extrabold mb-2">${ok?'Yum! A pączek joins your tray!':'Almost! It was “'+esc(ctext)+'”'}</p>${c.type==='noun'?gpill(w):vbox(gi)}${w.ex?`<div class="stk p-3 my-3 text-left" style="background:var(--mint)"><p class="font-bold">${esc(pe)}</p><p class="text-sm italic opacity-75">${esc(ee)}</p><button class="btn pink mt-2 inline-flex items-center justify-center gap-2 min-w-[132px] py-2 px-5" onclick="sayEx('${w.id}')">${SPEAKER} Listen</button></div>`:'<div class="mb-3"></div>'}<button class="btn mint inline-flex items-center gap-2" onclick="nextForm();render()">Next ${ico('next',20)}</button></div>`:''}`}
+ return fkToggle()+`<div class="stk p-3 mb-4" style="background:var(--pink)"><div class="flex items-center justify-between gap-2 mb-2"><div class="flex items-center gap-2 font-extrabold min-w-0"><span class="die shrink-0">${ART.paczek(34)}</span><span class="min-w-0 break-words leading-tight">${esc(pref.theme)}</span></div><div class="font-extrabold shrink-0 flex items-center gap-1 text-sm">${sv?`<span class="die" role="img" aria-label="${sv[2]} is visiting" style="display:inline-flex;margin-right:.25rem">${ART[sv[1]](30)}</span>`:''}${ico('flame',18)} Streak ${Q.streak}</div></div><div class="grid grid-cols-8 gap-2">${slots}</div></div>
+ <div class="stk p-5 text-center" style="background:var(--yellow)"><div class="mb-1">${badge(w,1)}</div><p class="text-sm font-bold opacity-70">${label}</p><div class="text-2xl font-extrabold my-2 break-words" style="line-height:1.3">${prompt}</div></div>
+ <div class="grid grid-cols-2 gap-4 mt-5">${c.opts.map((o,i)=>`<button class="opt ${A?(o.k===c.corr?'ok':(i===FM.pick?'no':'')):''}" ${A?'disabled':''} onclick="answerForm(${i})">${esc(o.t)}</button>`).join('')}</div>
+ ${A?`<div class="text-center mt-5"><p class="font-extrabold mb-1">${ok?'Yum! A pączek joins your tray!':(c.type==='wrong'?'Almost! The wrong one was “'+esc(c.opts[c.opts.findIndex(o=>o.k===c.corr)].t)+'”. Correct: “'+esc(ctext)+'”':'Almost! It was “'+esc(ctext)+'”')}</p><p class="font-bold text-sm mb-2">${FM.chg}</p>${c.type==='noun'?gpill(w):vbox(gi)}${w.ex?`<div class="stk p-3 my-3 text-left" style="background:var(--mint)"><p class="font-bold">${esc(pe)}</p><p class="text-sm italic opacity-75">${esc(ee)}</p><button class="btn pink mt-2 inline-flex items-center justify-center gap-2 min-w-[132px] py-2 px-5" onclick="sayEx('${w.id}')">${SPEAKER} Listen</button></div>`:'<div class="mb-3"></div>'}<button class="btn mint inline-flex items-center gap-2" onclick="nextForm();render()">Next ${ico('next',20)}</button></div>`:''}`}
 let bankMsg='',bankMsgAt='add',bankQ='',bankLv=0,editId=null;
 const fold=t=>norm(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
 const msgBox=at=>bankMsg&&bankMsgAt===at?`<div role="status" style="margin-top:.75rem;padding:.5rem .75rem;border:3px solid var(--plum);border-radius:14px;font-weight:700;font-size:.9rem;background:${/^(Added [1-9]|Merged|Saved)/.test(bankMsg)?'var(--mint)':'var(--yellow)'}">${esc(bankMsg)}</div>`:'';
