@@ -1,75 +1,71 @@
 /* =====================================================================
-   WORD LIST  (edit this file on GitHub, paste from Excel, then Save)
+   YOUR WORD LIST  (edit this file on GitHub, paste from Excel, then Save)
    Format, one word / phrase / sentence per line:
-       Polish | English | Example sentence (English translation)
-   Excel columns pasted straight in also work (tab-separated).
-   Rules: one line per word, keep it BETWEEN the two backticks, and do
-   not type a backtick or a dollar sign followed by a curly brace in it.
-   New words are merged into index.html the next time the page loads.
-   Words you already have are skipped, and your Mastered progress stays.
+       Polish | English | Example sentence (English translation) | Grammar
    ===================================================================== */
 window.EXTERNAL_WORD_LIST = `
-przygotowywać | to prepare | Przygotowuję składniki. (I am preparing the ingredients.)
-mieszać | to mix | Mieszam krem. (I am mixing the cream.)
-ubijać | to whip | Ubijam śmietanę. (I am whipping the cream.)
-dodawać | to add | Dodaję cukier. (I am adding sugar.)
-ważyć | to weigh | Ważę mąkę. (I am weighing the flour.)
-kroić | to cut | Kroję ciasto. (I am cutting the cake.)
-piec | to bake | Piekę ciasto. (I am baking a cake.)
-dekorować | to decorate | Dekoruję tort. (I am decorating a celebration cake.)
-nakładać | to apply | Nakładam krem. (I am applying cream.)
-napełniać | to fill | Napełniam babeczki. (I am filling cupcakes.)
-czyścić | to clean | Czyszczę blat. (I am cleaning the worktop.)
-sprawdzać | to check | Sprawdzam recepturę. (I am checking the recipe.)
-mąka | flour | Potrzebuję mąki. (I need flour.)
-cukier | sugar | Dodaję cukier. (I am adding sugar.)
-masło | butter | Potrzebuję masła. (I need butter.)
-jajka | eggs | Dodaję jajka. (I am adding eggs.)
-mleko | milk | Potrzebuję mleka. (I need milk.)
-śmietanka | whipping cream | Przygotowuję śmietankę. (I am preparing whipping cream.)
-owoce | fruit | Dodaję owoce. (I am adding fruit.)
-czekolada | chocolate | Dekoruję tort czekoladą. (I am decorating the cake with chocolate.)
-sól | salt | Dodaję sól. (I am adding salt.)
-drożdże | yeast | Potrzebuję drożdży. (I need yeast.)
-kakao | cocoa | Dodaję kakao. (I am adding cocoa.)
-wanilia | vanilla | Dodaję wanilię. (I am adding vanilla.)
-twaróg | curd cheese | Przygotowuję masę z twarogu. (I am preparing a curd cheese filling.)
-dżem | jam | Nakładam dżem. (I am spreading jam.)
-galaretka | jelly | Przygotowuję galaretkę. (I am preparing jelly.)
-orzechy | nuts | Dodaję orzechy. (I am adding nuts.)
-tort | celebration cake | Dekoruję tort. (I am decorating a celebration cake.)
-ciasto | cake/dough | Przygotowuję ciasto. (I am preparing the dough.)
-krem | cream | Przygotowuję krem. (I am preparing the cream.)
-nadzienie | filling | Przygotowuję nadzienie. (I am preparing the filling.)
-polewa | glaze | Nakładam polewę. (I am applying the glaze.)
-deser | dessert | Przygotowuję deser. (I am preparing a dessert.)
-biszkopt | sponge cake | Piekę biszkopt. (I am baking a sponge cake.)
-babeczka | cupcake | Napełniam babeczki. (I am filling cupcakes.)
-pączek | doughnut | Przygotowuję pączki. (I am preparing doughnuts.)
-sernik | cheesecake | Piekę sernik. (I am baking a cheesecake.)
-szarlotka | apple pie | Przygotowuję szarlotkę. (I am preparing an apple pie.)
-lukier | icing | Nakładam lukier. (I am applying icing.)
-posypka | sprinkles | Dodaję posypkę. (I am adding sprinkles.)
-miska | bowl | Potrzebuję miski. (I need a bowl.)
-trzepaczka | whisk | Używam trzepaczki. (I am using a whisk.)
-szpatułka | spatula | Podaj mi szpatułkę. (Pass me the spatula.)
-mikser | mixer | Używam miksera. (I am using a mixer.)
-waga | scale | Ważę składniki. (I am weighing the ingredients.)
-piekarnik | oven | Włączam piekarnik. (I am turning on the oven.)
-blacha | baking tray | Przygotuj blachę. (Prepare the baking tray.)
-nóż | knife | Potrzebuję noża. (I need a knife.)
-łyżka | spoon (equipment) | Potrzebuję łyżki. (I need a spoon.)
-forma | cake tin | Weź formę. (Take the cake tin.)
-rękaw cukierniczy | piping bag | Potrzebuję rękawa cukierniczego. (I need a piping bag.)
-lodówka | fridge | Wstaw krem do lodówki. (Put the cream in the fridge.)
-blat | worktop | Wyczyść blat. (Clean the worktop.)
-kilogram | kilogram | Potrzebuję kilograma mąki. (I need a kilogram of flour.)
-gram | gram | Dodaj 200 gramów cukru. (Add 200 grams of sugar.)
-litr | litre | Potrzebuję litra mleka. (I need a litre of milk.)
-mililitr | millilitre | Dodaj 100 mililitrów mleka. (Add 100 millilitres of milk.)
-łyżeczka | teaspoon | Dodaj jedną łyżeczkę cukru. (Add one teaspoon of sugar.)
-łyżka stołowa | tablespoon | Dodaj jedną łyżkę stołową kakao. (Add one tablespoon of cocoa.)
-pół | half | Potrzebuję pół kilograma mąki. (I need half a kilogram of flour.)
+// PASTE NEW WORDS BELOW THIS LINE
+przygotowywać | to prepare | Przygotowuję składniki. (I am preparing the ingredients.) | ja: przygotowuję • ty: przygotowujesz • on/ona: przygotowuje • my: przygotowujemy • wy: przygotowujecie • oni/one: przygotowują
+mieszać | to mix | Mieszam krem. (I am mixing the cream.) | ja: mieszam • ty: mieszasz • on/ona: miesza • my: mieszamy • wy: mieszacie • oni/one: mieszają
+ubijać | to whip | Ubijam śmietanę. (I am whipping the cream.) | ja: ubijam • ty: ubijasz • on/ona: ubija • my: ubijamy • wy: ubijacie • oni/one: ubijają
+dodawać | to add | Dodaję cukier. (I am adding sugar.) | ja: dodaję • ty: dodajesz • on/ona: dodaje • my: dodajemy • wy: dodajecie • oni/one: dodają
+ważyć | to weigh | Ważę mąkę. (I am weighing the flour.) | ja: ważę • ty: ważysz • on/ona: waży • my: ważymy • wy: ważycie • oni/one: ważą
+kroić | to cut | Kroję ciasto. (I am cutting the cake.) | ja: kroję • ty: kroisz • on/ona: kroi • my: kroimy • wy: kroicie • oni/one: kroją
+piec | to bake | Piekę ciasto. (I am baking a cake.) | ja: piekę • ty: pieczesz • on/ona: piecze • my: pieczemy • wy: pieczecie • oni/one: pieką
+dekorować | to decorate | Dekoruję tort. (I am decorating a celebration cake.) | ja: dekoruję • ty: dekorujesz • on/ona: dekoruje • my: dekorujemy • wy: dekorujecie • oni/one: dekorują
+nakładać | to apply | Nakładam krem. (I am applying cream.) | ja: nakładam • ty: nakładasz • on/ona: nakłada • my: nakładamy • wy: nakładacie • oni/one: nakładają
+napełniać | to fill | Napełniam babeczki. (I am filling cupcakes.) | ja: napełniam • ty: napełniasz • on/ona: napełnia • my: napełniamy • wy: napełniacie • oni/one: napełniają
+czyścić | to clean | Czyszczę blat. (I am cleaning the worktop.) | ja: czyszczę • ty: czyścisz • on/ona: czyści • my: czyścimy • wy: czyścicie • oni/one: czyszczą
+sprawdzać | to check | Sprawdzam recepturę. (I am checking the recipe.) | ja: sprawdzam • ty: sprawdzasz • on/ona: sprawdza • my: sprawdzamy • wy: sprawdzacie • oni/one: sprawdzają
+mąka | flour | Potrzebuję mąki. (I need flour.) | F
+cukier | sugar | Dodaję cukier. (I am adding sugar.) | M
+masło | butter | Potrzebuję masła. (I need butter.) | N
+jajka | eggs | Dodaję jajka. (I am adding eggs.) | N
+mleko | milk | Potrzebuję mleka. (I need milk.) | N
+śmietanka | whipping cream | Przygotowuję śmietankę. (I am preparing whipping cream.) | F
+owoce | fruit | Dodaję owoce. (I am adding fruit.) | M
+czekolada | chocolate | Dekoruję tort czekoladą. (I am decorating the cake with chocolate.) | F
+sól | salt | Dodaję sól. (I am adding salt.) | F
+drożdże | yeast | Potrzebuję drożdży. (I need yeast.) | Pl
+kakao | cocoa | Dodaję kakao. (I am adding cocoa.) | N
+wanilia | vanilla | Dodaję wanilię. (I am adding vanilla.) | F
+twaróg | curd cheese | Przygotowuję masę z twarogu. (I am preparing a curd cheese filling.) | M
+dżem | jam | Nakładam dżem. (I am spreading jam.) | M
+galaretka | jelly | Przygotowuję galaretkę. (I am preparing jelly.) | F
+orzechy | nuts | Dodaję orzechy. (I am adding nuts.) | M
+tort | celebration cake | Dekoruję tort. (I am decorating a celebration cake.) | M
+ciasto | cake/dough | Przygotowuję ciasto. (I am preparing the dough.) | N
+krem | cream | Przygotowuję krem. (I am preparing the cream.) | M
+nadzienie | filling | Przygotowuję nadzienie. (I am preparing the filling.) | N
+polewa | glaze | Nakładam polewę. (I am applying the glaze.) | F
+deser | dessert | Przygotowuję deser. (I am preparing a dessert.) | M
+biszkopt | sponge cake | Piekę biszkopt. (I am baking a sponge cake.) | M
+babeczka | cupcake | Napełniam babeczki. (I am filling cupcakes.) | F
+pączek | doughnut | Przygotowuję pączki. (I am preparing doughnuts.) | M
+sernik | cheesecake | Piekę sernik. (I am baking a cheesecake.) | M
+szarlotka | apple pie | Przygotowuję szarlotkę. (I am preparing an apple pie.) | F
+lukier | icing | Nakładam lukier. (I am applying icing.) | M
+posypka | sprinkles | Dodaję posypkę. (I am adding sprinkles.) | F
+miska | bowl | Potrzebuję miski. (I need a bowl.) | F
+trzepaczka | whisk | Używam trzepaczki. (I am using a whisk.) | F
+szpatułka | spatula | Podaj mi szpatułkę. (Pass me the spatula.) | F
+mikser | mixer | Używam miksera. (I am using a mixer.) | M
+waga | scale | Ważę składniki. (I am weighing the ingredients.) | F
+piekarnik | oven | Włączam piekarnik. (I am turning on the oven.) | M
+blacha | baking tray | Przygotuj blachę. (Prepare the baking tray.) | F
+nóż | knife | Potrzebuję noża. (I need a knife.) | M
+łyżka | spoon (equipment) | Potrzebuję łyżki. (I need a spoon.) | F
+forma | cake tin | Weź formę. (Take the cake tin.) | F
+rękaw cukierniczy | piping bag | Potrzebuję rękawa cukierniczego. (I need a piping bag.) | M
+lodówka | fridge | Wstaw krem do lodówki. (Put the cream in the fridge.) | F
+blat | worktop | Wyczyść blat. (Clean the worktop.) | M
+kilogram | kilogram | Potrzebuję kilograma mąki. (I need a kilogram of flour.) | M
+gram | gram | Dodaj 200 gramów cukru. (Add 200 grams of sugar.) | M
+litr | litre | Potrzebuję litra mleka. (I need a litre of milk.) | M
+mililitr | millilitre | Dodaj 100 mililitrów mleka. (Add 100 millilitres of milk.) | M
+łyżeczka | teaspoon | Dodaj jedną łyżeczkę cukru. (Add one teaspoon of sugar.) | F
+łyżka stołowa | tablespoon | Dodaj jedną łyżkę stołową kakao. (Add one tablespoon of cocoa.) | F
+pół | half | Potrzebuję pół kilograma mąki. (I need half a kilogram of flour.) | N
 trochę | a little | Dodaj trochę cukru. (Add a little sugar.)
 więcej | more | Dodaj więcej mleka. (Add more milk.)
 mniej | less | Dodaj mniej cukru. (Add less sugar.)
@@ -116,55 +112,55 @@ Jestem dokładna. | I am precise (female). | Jestem dokładna i odpowiedzialna. 
 Jestem dokładny. | I am precise (male). | Jestem dokładny i odpowiedzialny. (I am precise and responsible.)
 Jestem gotowa do pracy. | I am ready to work (female). | Jestem gotowa do pracy w cukierni. (I am ready to work in a bakery.)
 Jestem gotowy do pracy. | I am ready to work (male). | Jestem gotowy do pracy w cukierni. (I am ready to work in a bakery.)
-Praca zmianowa | Shift work | Jestem gotowa do pracy zmianowej. (I am ready for shift work.)
-Pełny etat | Full-time employment | Szukam pracy na pełny etat. (I am looking for full-time work.)
-Pół etatu | Half-time employment | Interesuje mnie praca na pół etatu. (I am interested in part-time work.)
-Godziny pracy | Working hours | Jakie są godziny pracy? (What are the working hours?)
+Praca zmianowa | Shift work | Jestem gotowa do pracy zmianowej. (I am ready for shift work.) | F
+Pełny etat | Full-time employment | Szukam pracy na pełny etat. (I am looking for full-time work.) | M
+Pół etatu | Half-time employment | Interesuje mnie praca na pół etatu. (I am interested in part-time work.) | N
+Godziny pracy | Working hours | Jakie są godziny pracy? (What are the working hours?) | F
 Czy mogę zacząć? | Can I start? | Czy mogę już zacząć? (Can I start now?)
 Czy mogę użyć miksera? | Can I use the mixer? | Czy mogę użyć miksera? (Can I use the mixer?)
 Kiedy mam zacząć? | When should I start? | Kiedy mam zacząć przygotowywać krem? (When should I start preparing the cream.)
-uszka | small stuffed dumplings | Dzisiaj będziemy robić uszka. (Today we are going to make uszka.)
-farsz | filling | Przygotowuję farsz grzybowy. (I am preparing the mushroom filling.)
-farsz grzybowy | mushroom filling | Nakładam farsz grzybowy na ciasto. (I am putting mushroom filling on the dough.)
-grzyby | mushrooms | Potrzebujemy mąki i grzybów. (We need flour and mushrooms.)
-grzyby suszone | dried mushrooms | Zalej grzyby suszone wodą. (Cover the dried mushrooms with water.)
-cebula | onion | Drobno posiekaj cebulę. (Finely chop the onion.)
-olej | oil | Dodaj trochę oleju na patelnię. (Add a little oil to the frying pan.)
-smalec | lard | Podsmaż cebulę na smalcu. (Fry the onion lightly in lard.)
-woda | water | Dolej gorącą wodę do miski. (Add hot water to the bowl.)
-jajko | egg | Dodaj jedno jajko do mąki. (Add one egg to the flour.)
-pieprz | pepper | Dopraw farsz solą i pieprzem. (Season the filling with salt and pepper.)
-bułka | bread roll | Namocz bułkę w mleku. (Soak the bread roll in milk.)
-bułka tarta | breadcrumbs | Dodaj trochę bułki tartej do farszu. (Add a little breadcrumbs to the filling.)
-kasza manna | semolina | Dodaj kaszę mannę, jeśli farsz jest za mokry. (Add semolina if the filling is too wet.)
-barszcz | beetroot soup | Podajemy uszka z gorącym barszczem. (We serve uszka with hot beetroot soup.)
-deska do krojenia | chopping board | Pokrój cebulę na desce do krojenia. (Cut the onion on the chopping board.)
-stolnica | pastry board | Podsyp stolnicę mąką przed wałkowaniem. (Dust the pastry board with flour before rolling.)
-wałek | rolling pin | Rozwałkuj ciasto wałkiem. (Roll out the dough with a rolling pin.)
-garnek | pot | Zagotuj wodę w dużym garnku. (Boil water in a large pot.)
-patelnia | frying pan | Rozgrzej patelnię i dodaj masło. (Heat the frying pan and add butter.)
-sitko | sieve/strainer | Odcedź grzyby przez sitko. (Drain the mushrooms through a sieve.)
-durszlak | colander | Wyjmij uszka na durszlak. (Take the uszka out into a colander.)
-malakser | food processor | Rozdrobnij grzyby w malakserze. (Chop the mushrooms in the food processor.)
-maszynka do mielenia | mincer/grinder | Zmiel grzyby w maszynce do mielenia. (Grind the mushrooms in the mincer.)
-taca | tray | Ułóż gotowe uszka na tacy. (Arrange the finished uszka on a tray.)
-woreczek | small bag | Przesyp zamrożone uszka do woreczków. (Transfer the frozen uszka into small bags.)
-ściereczka | kitchen cloth | Przykryj ciasto czystą ściereczką. (Cover the dough with a clean kitchen cloth.)
-fartuszek | apron | Załóż czysty fartuszek przed pracą. (Put on a clean apron before work.)
-myć | to wash | Umyj dokładnie grzyby przed gotowaniem. (Wash the mushrooms thoroughly before cooking.)
-moczyć | to soak | Odstaw grzyby do namoczenia na noc. (Leave the mushrooms to soak overnight.)
-siekać | to chop finely | Posiekaj bardzo drobno cebulę. (Chop the onion very finely.)
-wyrabiać | to knead | Wyrabiaj ciasto przez dziesięć minut. (Knead the dough for ten minutes.)
-zagniatać | to knead | Zagnieć gładkie ciasto na stolnicy. (Knead a smooth dough on the pastry board.)
-wałkować | to roll out | Rozwałkuj ciasto bardzo cienko. (Roll out the dough very thinly.)
-podsmażać | to fry lightly | Podsmaż cebulę na maśle. (Fry the onion lightly in butter.)
-gotować | to boil/cook | Gotuj uszka, aż wypłyną na powierzchnię. (Cook the uszka until they float to the surface.)
-odcedzać | to drain | Odcedź dokładnie ugotowane grzyby. (Drain the cooked mushrooms thoroughly.)
-odciskać | to squeeze out liquid | Odciśnij nadmiar wody z grzybów. (Squeeze the excess water out of the mushrooms.)
-lepić | to shape/seal by hand | Potrafię szybko lepić pierogi i uszka. (I can shape pierogi and uszka quickly.)
-przykrywać | to cover | Przykryj uszka ściereczką, żeby nie wyschły. (Cover the uszka with a cloth so they don't dry out.)
-zamrażać | to freeze | Zamroź uszka na tacy przed zapakowaniem. (Freeze the uszka on a tray before packing.)
-jedna sztuka | one piece | Nałóż jedną łyżeczkę farszu na jedną sztukę. (Put one teaspoon of filling per piece.)
+uszka | small stuffed dumplings | Dzisiaj będziemy robić uszka. (Today we are going to make uszka.) | N
+farsz | filling | Przygotowuję farsz grzybowy. (I am preparing the mushroom filling.) | M
+farsz grzybowy | mushroom filling | Nakładam farsz grzybowy na ciasto. (I am putting mushroom filling on the dough.) | M
+grzyby | mushrooms | Potrzebujemy mąki i grzybów. (We need flour and mushrooms.) | M
+grzyby suszone | dried mushrooms | Zalej grzyby suszone wodą. (Cover the dried mushrooms with water.) | M
+cebula | onion | Drobno posiekaj cebulę. (Finely chop the onion.) | F
+olej | oil | Dodaj trochę oleju na patelnię. (Add a little oil to the frying pan.) | M
+smalec | lard | Podsmaż cebulę na smalcu. (Fry the onion lightly in lard.) | M
+woda | water | Dolej gorącą wodę do miski. (Add hot water to the bowl.) | F
+jajko | egg | Dodaj jedno jajko do mąki. (Add one egg to the flour.) | N
+pieprz | pepper | Dopraw farsz solą i pieprzem. (Season the filling with salt and pepper.) | M
+bułka | bread roll | Namocz bułkę w mleku. (Soak the bread roll in milk.) | F
+bułka tarta | breadcrumbs | Dodaj trochę bułki tartej do farszu. (Add a little breadcrumbs to the filling.) | F
+kasza manna | semolina | Dodaj kaszę mannę, jeśli farsz jest za mokry. (Add semolina if the filling is too wet.) | F
+barszcz | beetroot soup | Podajemy uszka z gorącym barszczem. (We serve uszka with hot beetroot soup.) | M
+deska do krojenia | chopping board | Pokrój cebulę na desce do krojenia. (Cut the onion on the chopping board.) | F
+stolnica | pastry board | Podsyp stolnicę mąką przed wałkowaniem. (Dust the pastry board with flour before rolling.) | F
+wałek | rolling pin | Rozwałkuj ciasto wałkiem. (Roll out the dough with a rolling pin.) | M
+garnek | pot | Zagotuj wodę w dużym garnku. (Boil water in a large pot.) | M
+patelnia | frying pan | Rozgrzej patelnię i dodaj masło. (Heat the frying pan and add butter.) | F
+sitko | sieve/strainer | Odcedź grzyby przez sitko. (Drain the mushrooms through a sieve.) | N
+durszlak | colander | Wyjmij uszka na durszlak. (Take the uszka out into a colander.) | M
+malakser | food processor | Rozdrobnij grzyby w malakserze. (Chop the mushrooms in the food processor.) | M
+maszynka do mielenia | mincer/grinder | Zmiel grzyby w maszynce do mielenia. (Grind the mushrooms in the mincer.) | F
+taca | tray | Ułóż gotowe uszka na tacy. (Arrange the finished uszka on a tray.) | F
+woreczek | small bag | Przesyp zamrożone uszka do woreczków. (Transfer the frozen uszka into small bags.) | M
+ściereczka | kitchen cloth | Przykryj ciasto czystą ściereczką. (Cover the dough with a clean kitchen cloth.) | F
+fartuszek | apron | Załóż czysty fartuszek przed pracą. (Put on a clean apron before work.) | M
+myć | to wash | Umyj dokładnie grzyby przed gotowaniem. (Wash the mushrooms thoroughly before cooking.) | ja: myję • ty: myjesz • on/ona: myje • my: myjemy • wy: myjecie • oni/one: myją
+moczyć | to soak | Odstaw grzyby do namoczenia na noc. (Leave the mushrooms to soak overnight.) | ja: moczę • ty: moczysz • on/ona: moczy • my: moczymy • wy: moczycie • oni/one: moczą
+siekać | to chop finely | Posiekaj bardzo drobno cebulę. (Chop the onion very finely.) | ja: siekam • ty: siekasz • on/ona: sieka • my: siekamy • wy: siekacie • oni/one: siekają
+wyrabiać | to knead | Wyrabiaj ciasto przez dziesięć minut. (Knead the dough for ten minutes.) | ja: wyrabiam • ty: wyrabiasz • on/ona: wyrabia • my: wyrabiamy • wy: wyrabiacie • oni/one: wyrabiają
+zagniatać | to knead | Zagnieć gładkie ciasto na stolnicy. (Knead a smooth dough on the pastry board.) | ja: zagniatam • ty: zagniatasz • on/ona: zagniata • my: zagniatamy • wy: zagniatacie • oni/one: zagniatają
+wałkować | to roll out | Rozwałkuj ciasto bardzo cienko. (Roll out the dough very thinly.) | ja: wałkuję • ty: wałkujesz • on/ona: wałkuje • my: wałkujemy • wy: wałkujecie • oni/one: wałkują
+podsmażać | to fry lightly | Podsmaż cebulę na maśle. (Fry the onion lightly in butter.) | ja: podsmażam • ty: podsmażasz • on/ona: podsmaża • my: podsmażamy • wy: podsmażacie • oni/one: podsmażają
+gotować | to boil/cook | Gotuj uszka, aż wypłyną na powierzchnię. (Cook the uszka until they float to the surface.) | ja: gotuję • ty: gotujesz • on/ona: gotuje • my: gotujemy • wy: gotujecie • oni/one: gotują
+odcedzać | to drain | Odcedź dokładnie ugotowane grzyby. (Drain the cooked mushrooms thoroughly.) | ja: odcedzam • ty: odcedzasz • on/ona: odcedza • my: odcedzamy • wy: odcedzacie • oni/one: odcedzają
+odciskać | to squeeze out liquid | Odciśnij nadmiar wody z grzybów. (Squeeze the excess water out of the mushrooms.) | ja: odciskam • ty: odciskasz • on/ona: odciska • my: odciskamy • wy: odciskacie • oni/one: odciskają
+lepić | to shape/seal by hand | Potrafię szybko lepić pierogi i uszka. (I can shape pierogi and uszka quickly.) | ja: lepię • ty: lepisz • on/ona: lepi • my: lepimy • wy: lepicie • oni/one: lepią
+przykrywać | to cover | Przykryj uszka ściereczką, żeby nie wyschły. (Cover the uszka with a cloth so they don't dry out.) | ja: przykrywam • ty: przykrywasz • on/ona: przykrywa • my: przykrywamy • wy: przykrywacie • oni/one: przykrywają
+zamrażać | to freeze | Zamroź uszka na tacy przed zapakowaniem. (Freeze the uszka on a tray before packing.) | ja: zamrażam • ty: zamrażasz • on/ona: zamraża • my: zamrażamy • wy: zamrażacie • oni/one: zamrażają
+jedna sztuka | one piece | Nałóż jedną łyżeczkę farszu na jedną sztukę. (Put one teaspoon of filling per piece.) | F
 około | approximately | Potrzebujemy około stu mililitrów wody. (We need approximately 100 millilitres of water.)
 cienko | thinly | Rozwałkuj ciasto cienko. (Roll the dough out thinly.)
 drobno | finely | Drobno posiekaj cebulę i grzyby. (Finely chop the onion and mushrooms.)
@@ -202,21 +198,21 @@ Czy tak jest dobrze? | Is this okay? | Ulepiłam pierwsze uszka, czy tak jest do
 Czy mogę zobaczyć, jak to zrobić? | Can I see how to do it? | Nie wiem jak zlepić brzegi, czy mogę zobaczyć, jak to zrobić? (I don't know how to seal the edges, can I see how to do it?)
 Czy mogę spróbować sama? | Can I try it myself? (female) | Już rozumiem, czy mogę spróbować sama? (I understand now, can I try it myself?)
 Czy mogę spróbować sam? | Can I try it myself? (male) | Już rozumiem, czy mogę spróbować sam? (I understand now, can I try it myself?)
-przygotowanie składników | preparing ingredients | Zaczynamy od przygotowania składników. (We start with preparing the ingredients.)
-mycie grzybów | washing mushrooms | Mycie grzybów to pierwszy krok. (Washing mushrooms is the first step.)
-moczenie grzybów | soaking mushrooms | Moczenie grzybów trwa kilka godzin. (Soaking mushrooms takes a few hours.)
-gotowanie grzybów | cooking mushrooms | Po namoczeniu zaczyna się gotowanie grzybów. (After soaking, cooking the mushrooms begins.)
-odcedzanie grzybów | draining mushrooms | Odcedzanie grzybów robimy na sitku. (We do the draining of the mushrooms in a sieve.)
-krojenie cebuli | chopping onion | Krojenie cebuli zajmie chwilę. (Chopping the onion will take a moment.)
-podsmażanie cebuli | frying onion | Podsmażanie cebuli na maśle daje dobry smak. (Frying the onion in butter gives a good flavor.)
-przygotowanie farszu | preparing the filling | Przygotowanie farszu jest bardzo ważne. (Preparing the filling is very important.)
-wyrabianie ciasta | kneading dough | Wyrabianie ciasta wymaga trochę siły. (Kneading dough requires a bit of strength.)
-wałkowanie ciasta | rolling out dough | Wałkowanie ciasta na stolnicy musi być cienkie. (Rolling out dough on the pastry board must be thin.)
-nakładanie farszu | adding the filling | Nakładanie farszu robimy małą łyżeczką. (We do the adding of the filling with a small teaspoon.)
-lepienie uszek | forming/sealing uszka | Lepienie uszek wymaga cierpliwości. (Forming uszka requires patience.)
-gotowanie uszek | cooking uszka | Gotowanie uszek trwa tylko kilka minut. (Cooking uszka takes only a few minutes.)
-odcedzanie uszek | draining uszka | Po ugotowaniu czas na odcedzanie uszek. (After boiling, it is time for draining the uszka.)
-mrożenie uszek | freezing uszka | Mrożenie uszek na tacy zapobiega sklejaniu. (Freezing uszka on a tray prevents sticking.)
+przygotowanie składników | preparing ingredients | Zaczynamy od przygotowania składników. (We start with preparing the ingredients.) | N
+mycie grzybów | washing mushrooms | Mycie grzybów to pierwszy krok. (Washing mushrooms is the first step.) | N
+moczenie grzybów | soaking mushrooms | Moczenie grzybów trwa kilka godzin. (Soaking mushrooms takes a few hours.) | N
+gotowanie grzybów | cooking mushrooms | Po namoczeniu zaczyna się gotowanie grzybów. (After soaking, cooking the mushrooms begins.) | N
+odcedzanie grzybów | draining mushrooms | Odcedzanie grzybów robimy na sitku. (We do the draining of the mushrooms in a sieve.) | N
+krojenie cebuli | chopping onion | Krojenie cebuli zajmie chwilę. (Chopping the onion will take a moment.) | N
+podsmażanie cebuli | frying onion | Podsmażanie cebuli na maśle daje dobry smak. (Frying the onion in butter gives a good flavor.) | N
+przygotowanie farszu | preparing the filling | Przygotowanie farszu jest bardzo ważne. (Preparing the filling is very important.) | N
+wyrabianie ciasta | kneading dough | Wyrabianie ciasta wymaga trochę siły. (Kneading dough requires a bit of strength.) | N
+wałkowanie ciasta | rolling out dough | Wałkowanie ciasta na stolnicy musi być cienkie. (Rolling out dough on the pastry board must be thin.) | N
+nakładanie farszu | adding the filling | Nakładanie farszu robimy małą łyżeczką. (We do the adding of the filling with a small teaspoon.) | N
+lepienie uszek | forming/sealing uszka | Lepienie uszek wymaga cierpliwości. (Forming uszka requires patience.) | N
+gotowanie uszek | cooking uszka | Gotowanie uszek trwa tylko kilka minut. (Cooking uszka takes only a few minutes.) | N
+odcedzanie uszek | draining uszka | Po ugotowaniu czas na odcedzanie uszek. (After boiling, it is time for draining the uszka.) | N
+mrożenie uszek | freezing uszka | Mrożenie uszek na tacy zapobiega sklejaniu. (Freezing uszka on a tray prevents sticking.) | N
 Umyj! | Wash! | Umyj dokładnie ręce i grzyby! (Wash your hands and the mushrooms thoroughly!)
 Pokrój! | Cut! | Pokrój cebulę w drobną kostkę! (Cut the onion into small cubes!)
 Posiekaj! | Chop! | Posiekaj bardzo drobno grzyby! (Chop the mushrooms very finely!)
@@ -277,18 +273,18 @@ na później | for later | Odłóż proszę trochę kremu na później. (Please 
 od razu | immediately / straight away | Zaraz to zrobię, od razu po umyciu miski. (I will do it right away, just after washing the bowl.)
 na zapas | in reserve / extra | Przygotujmy trochę nadzienia na zapas. (Let's prepare some extra filling.)
 wystarczająco | enough / sufficiently | Czy mamy wystarczająco dużo mąki? (Do we have enough flour?)
-brakować | to be short of / to lack | Zaczyna nam brakować masła. (We are starting to run short of butter.)
-zużywać | to use up | Nie zużywaj całej śmietanki do jednego kremu. (Don't use all the cream for one batch of cream.)
-przechowywać | to store | Gotowe nadzienie należy przechowywać w lodówce. (The prepared filling should be stored in the fridge.)
-odmierzać | to measure out | Najpierw odmierz wszystkie składniki. (First measure out all the ingredients.)
-przesiewać | to sift | Przesiej mąkę, żeby nie było grudek. (Sift the flour so there are no lumps.)
-rozpuszczać | to melt / dissolve | Rozpuść masło na małym ogniu. (Melt the butter over low heat.)
-studzić | to cool | Zostaw ciasto, żeby trochę przestygło. (Leave the cake to cool down a little.)
-schładzać | to chill | Schłodź krem przed dekorowaniem tortu. (Chill the cream before decorating the cake.)
-wyrastać | to rise | Ciasto drożdżowe musi jeszcze wyrosnąć. (The yeast dough still needs to rise.)
-opadać | to sink / collapse | Biszkopt opadł po wyjęciu z piekarnika. (The sponge cake sank after being taken out of the oven.)
-przywierać | to stick | Ciasto przywiera do blachy. (The dough is sticking to the baking tray.)
-przypalać się | to burn / scorch | Krem może się przypalać na dnie garnka. (The cream may burn on the bottom of the pot.)
+brakować | to be short of / to lack | Zaczyna nam brakować masła. (We are starting to run short of butter.) | ja: brakuje • ty: brakuje • on/ona: brakuje • my: brakuje • wy: brakuje • oni/one: brakuje
+zużywać | to use up | Nie zużywaj całej śmietanki do jednego kremu. (Don't use all the cream for one batch of cream.) | ja: zużywam • ty: zużywasz • on/ona: zużywa • my: zużywamy • wy: zużywacie • oni/one: zużywają
+przechowywać | to store | Gotowe nadzienie należy przechowywać w lodówce. (The prepared filling should be stored in the fridge.) | ja: przechowuję • ty: przechowujesz • on/ona: przechowuje • my: przechowujemy • wy: przechowujecie • oni/one: przechowują
+odmierzać | to measure out | Najpierw odmierz wszystkie składniki. (First measure out all the ingredients.) | ja: odmierzam • ty: odmierzasz • on/ona: odmierza • my: odmierzamy • wy: odmierzacie • oni/one: odmierzają
+przesiewać | to sift | Przesiej mąkę, żeby nie było grudek. (Sift the flour so there are no lumps.) | ja: przesiewam • ty: przesiewasz • on/ona: przesiewa • my: przesiewamy • wy: przesiewacie • oni/one: przesiewają
+rozpuszczać | to melt / dissolve | Rozpuść masło na małym ogniu. (Melt the butter over low heat.) | ja: rozpuszczam • ty: rozpuszczasz • on/ona: rozpuszcza • my: rozpuszczamy • wy: rozpuszczacie • oni/one: rozpuszczają
+studzić | to cool | Zostaw ciasto, żeby trochę przestygło. (Leave the cake to cool down a little.) | ja: studzę • ty: studzisz • on/ona: studzi • my: studzimy • wy: studzicie • oni/one: studzą
+schładzać | to chill | Schłodź krem przed dekorowaniem tortu. (Chill the cream before decorating the cake.) | ja: schładzam • ty: schładzasz • on/ona: schładza • my: schładzamy • wy: schładzacie • oni/one: schładzają
+wyrastać | to rise | Ciasto drożdżowe musi jeszcze wyrosnąć. (The yeast dough still needs to rise.) | ja: wyrastam • ty: wyrastasz • on/ona: wyrasta • my: wyrastamy • wy: wyrastacie • oni/one: wyrastają
+opadać | to sink / collapse | Biszkopt opadł po wyjęciu z piekarnika. (The sponge cake sank after being taken out of the oven.) | ja: opadam • ty: opadasz • on/ona: opada • my: opadamy • wy: opadacie • oni/one: opadają
+przywierać | to stick | Ciasto przywiera do blachy. (The dough is sticking to the baking tray.) | ja: przywieram • ty: przywierasz • on/ona: przywiera • my: przywieramy • wy: przywieracie • oni/one: przywierają
+przypalać się | to burn / scorch | Krem może się przypalać na dnie garnka. (The cream may burn on the bottom of the pot.) | ja: przypalam się • ty: przypalasz się • on/ona: przypala się • my: przypalamy się • wy: przypalacie się • oni/one: przypalają się
 gładki | smooth | Masa powinna być gładka i bez grudek. (The mixture should be smooth and lump-free.)
 puszysty | fluffy | Biszkopt powinien być lekki i puszysty. (The sponge cake should be light and fluffy.)
 kruchy | crumbly / shortcrust | To ciasto jest kruche i delikatne. (This pastry is crumbly and delicate.)
@@ -351,5 +347,4 @@ Możemy podzielić się zadaniami. | We can divide the tasks. | Możemy podzieli
 Ja przygotuję krem, a ty upiecz biszkopt. | I'll prepare the cream, and you bake the sponge cake. | Ja przygotuję krem, a ty upiecz biszkopt, dobrze? (I'll prepare the cream, and you bake the sponge cake, okay?)
 Najpierw wykonam to zadanie, potem następne. | I'll do this task first, then the next one. | Najpierw wykonam to zadanie, potem zajmę się dekorowaniem. (I'll do this task first, then I'll take care of decorating.)
 Pracuję dokładnie, ale staram się też pracować szybko. | I work carefully, but I also try to work quickly. | Pracuję dokładnie, ale staram się też pracować szybko, kiedy jest dużo zamówień. (I work carefully, but I also try to work quickly when there are many orders.)
-
 `;
