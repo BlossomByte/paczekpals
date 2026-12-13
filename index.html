@@ -245,6 +245,19 @@ header{flex-wrap:wrap}
 .sndbtn:active{transform:translateY(2px)}.sndbtn.off{background:#EBDFEA}.sndbtn:focus-visible{outline:3px dashed var(--red);outline-offset:2px}
 .vol{accent-color:#4A2545;width:100%;height:26px;cursor:pointer}
 @media(max-width:767px){.sndbtn{width:34px;height:34px}}
+
+/* ---- Build Sentence (word tiles) ---- */
+.bt{min-height:46px;padding:.3rem .8rem;font-size:1.05rem;border-radius:16px;box-shadow:0 0 0 3px #fff,0 3px 0 var(--plum);display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:var(--plum)}
+.brow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:78px;padding:12px;border:4px dashed var(--plum);border-radius:20px;background:#fff;margin-top:16px}
+.bboard{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.pl{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.pl.drag{opacity:.88;z-index:6;cursor:grabbing;position:relative;box-shadow:0 10px 16px rgba(74,37,69,.35),0 0 0 3px #fff}
+.bt.lock{background:var(--mint);cursor:default;touch-action:auto}
+.bt.bad{background:var(--pink);animation:shake .35s}
+.bt.given{background:#F4EEF2;border-style:dotted}
+.bt.slot0{min-width:70px;background:transparent;border-style:dashed;box-shadow:none}
+.bdot{font-weight:800;font-size:1.5rem;padding:0 .15rem}
+.bmsg{min-height:1.5em;text-align:center;font-weight:700;margin-top:10px}
 </style>
 </head>
 <body>
@@ -355,7 +368,7 @@ function pops(n=14,set=['star','heart','sparkle']){for(let i=0;i<n;i++){const e=
 function toast(m){const t=document.createElement('div');t.className='toast';t.style.transform=`translateX(-50%) rotate(${Math.random()<.5?-1.5:1.5}deg)`;t.innerHTML=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 const splitEx=ex=>{const m=ex.match(/^(.*?)\s*\((.*)\)\s*$/);return m?[m[1],m[2]]:[ex,'']};
 
-const TK='paczekPals.prefs';let pref={theme:'Paczka Pączków',dir:'pl',pal:'paczek',qmode:'word',goal:15,fkind:'mixed',sound:true,vol:.35};
+const TK='paczekPals.prefs';let pref={theme:'Paczka Pączków',dir:'pl',pal:'paczek',qmode:'word',goal:15,fkind:'mixed',sound:true,vol:.35,traps:false};
 try{Object.assign(pref,JSON.parse(localStorage.getItem(TK)))}catch(e){}
 if(pref.theme==='Pączek Box')pref.theme='Paczka Pączków';
 const savePref=()=>{try{localStorage.setItem(TK,JSON.stringify(pref))}catch(e){}};
@@ -376,7 +389,7 @@ let Q={streak:0,best:0,bento:[],cur:null,answered:false};
 let M={tiles:[],sel:null,found:0,total:0,order:[]},matchN=0;
 
 function tabs(){document.getElementById('tabs').innerHTML=[['study','Study'],['quiz','Quiz'],['match','Match'],['forms','Forms']].map(([k,l])=>`<button class="nav ${mode===k?'act':''}" aria-label="${l}" onclick="go('${k}')">${ico(k,22)}<span class="lbl">${l}</span></button>`).join('')+`<button class="nav" aria-label="Words" onclick="openBank()">${ico('words',22)}<span class="lbl">Words</span></button>`}
-function go(m){mode=m;if(m==='quiz'&&!Q.cur)nextQ();if(m==='match'&&!M.tiles.length)newMatch();if(m==='forms'&&!FM.cur)nextForm();render()}
+function go(m){mode=m;if(m==='quiz'&&pref.qmode!=='build'&&!Q.cur)nextQ();if(m==='match'&&!M.tiles.length)newMatch();if(m==='forms'&&!FM.cur)nextForm();render()}
 function render(){document.getElementById('wrap').classList.toggle('wide',mode==='study'||mode==='quiz');tabs();renderShift();renderSnd();document.getElementById('app').className=(mode==='match'||mode==='forms')?'narrow':'';document.getElementById('app').innerHTML={study:viewStudy,quiz:viewQuiz,match:viewMatch,forms:viewForms}[mode]()}
 
 /* Clear Color-Coded Rank Pills with Short Labels */
@@ -389,7 +402,8 @@ function lvl(w,d){const o=w.lv;w.lv=Math.max(1,Math.min(4,o+d));save();if(w.lv==
 const lvMsg=(o,n,d)=>o===n?(d>0?'Already a Glazed Master!':'Already Raw Dough'):`${ico(LV[o].i,18)} → ${ico(LV[n].i,18)} ${LV[n].n}`;
 const PALS=[['paczek','Pączek'],['pierog','Pieróg'],['piernik','Piernik'],['jagodzianka','Jagodzianka'],['sernik','Sernik'],['makowiec','Makowiec']];
 if(!PALS.some(p=>p[0]===pref.pal))pref.pal='paczek';
-if(pref.qmode!=='sentence')pref.qmode='word';
+if(!['word','sentence','build'].includes(pref.qmode))pref.qmode='word';
+pref.traps=pref.traps===true;
 if(!(pref.goal>=1&&pref.goal<=200))pref.goal=15;
 if(!['mixed','nouns','verbs'].includes(pref.fkind))pref.fkind='mixed';
 pref.sound=pref.sound!==false;if(!(pref.vol>=0&&pref.vol<=1))pref.vol=.35;
@@ -414,7 +428,7 @@ function layout(stage){
  const aside=`<aside id="panel" class="sidebar stk p-4 ${panelOpen?'open':''}" style="background:#E8F7FF;border-width:3px" role="dialog" aria-label="Deck options">${panelInner()}</aside>`;
  const trig=`<div class="trigger flex justify-center mb-3"><button id="ptrig" class="pill ${panelOpen?'open':''}" style="background:#E8F7FF" aria-haspopup="dialog" aria-expanded="${panelOpen}" onclick="togglePanel(event)">${ico('gear',18)} Cram: ${pref.cram?'ON':'OFF'} • ${dl} • ${pool().length} left ${ico('chev',16)}</button></div>`;
  return `<div class="study-grid"><div class="dim ${panelOpen?'open':''}" id="dim"></div>${aside}<section class="stage">${trig}${stage}</section></div>`}
-function setCram(){pref.cram=!pref.cram;savePref();M.tiles=[];flipped=false;panelOpen=false;St.cur=null;Q.cur=null;if(mode==='quiz')nextQ();render()}
+function setCram(){pref.cram=!pref.cram;savePref();M.tiles=[];flipped=false;panelOpen=false;St.cur=null;Q.cur=null;B.cur=null;if(mode==='quiz')nextQ();render()}
 const noCram=()=>`<div class="stk p-6 text-center" style="background:var(--mint)"><div class="die inline-block bob">${ART.cupcake(110)}</div><h2 class="text-2xl font-extrabold mt-2">Nothing to cram!</h2><p class="font-bold mb-3">No Raw Dough or Rising words left.</p><button class="btn pink" onclick="setCram()">Turn Cram off</button></div>`;
 
 const CHEERS=['Słodko! Sweet job!','Świetnie! Keep going!','Czas na pączka!','Pysznie! You got this!','Brawo! Well done!','Dasz radę! You can!','Mniam! So tasty!','Super! Almost baked!'];
@@ -458,9 +472,96 @@ function stemHit(t,pl){t=lc(t);pl=lc(pl);if(t.length<3)return 0;let p=0;while(p<
 function puzzleOf(w){const [pe,ee]=splitEx(w.ex||'');if(!pe)return null;let best=null;
  for(const m of pe.matchAll(/\p{L}+/gu))for(const pw of String(w.pl).split(/\s+/)){const sc=stemHit(m[0],pw);if(sc&&(!best||sc>best.sc))best={sc,t:m[0],i:m.index}}
  if(!best)return null;const before=pe.slice(0,best.i);return{before,after:pe.slice(best.i+best.t.length),ans:best.t,first:!/\p{L}/u.test(before),clue:ee||w.en}}
-const qToggle=()=>`<div class="grid grid-cols-2 gap-3 mb-4" role="group" aria-label="Quiz type">${[['word','Word Quiz'],['sentence','Sentence Puzzle']].map(([k,l])=>`<button class="pill ${pref.qmode===k?'act':''}" aria-pressed="${pref.qmode===k}" onclick="setQMode('${k}')">${l}</button>`).join('')}</div>`;
+const qToggle=()=>`<div class="grid grid-cols-3 gap-2 mb-4" role="group" aria-label="Quiz type">${[['word','Word Quiz'],['sentence','Sentence Puzzle'],['build','Build Sentence']].map(([k,l])=>`<button class="pill pillS ${pref.qmode===k?'act':''}" style="line-height:1.05;text-align:center" aria-pressed="${pref.qmode===k}" onclick="setQMode('${k}')">${l}</button>`).join('')}</div>`;
 const puzzleEmpty=()=>`<div class="stk p-6 text-center" style="background:var(--mint)"><div class="die inline-block bob">${ART.cupcake(100)}</div><h2 class="text-2xl font-extrabold mt-2">No sentence puzzles yet</h2><p class="font-bold mb-3">A puzzle needs a word whose example sentence contains that word (in any form). Add sentences in the Word Bank, or switch back to Word Quiz.</p><button class="btn pink" onclick="setQMode('word')">Word Quiz</button></div>`;
-function setQMode(k){pref.qmode=k;savePref();Q.cur=null;nextQ();render()}
+/* ---------- Build Sentence: word tiles ---------- */
+const PROPER=new Set(['polska','warszawa','kraków','gdańsk','wrocław','poznań','toruń','łódź','lublin','szczecin','katowice','wisła','bałtyk','tatry','mazury','polak','polka','polacy','europa','niemcy','ukraina']);
+const FLEX=new Set(['dziś','dzisiaj','teraz','tutaj','tu','tam','zawsze','często','czasem','już','jeszcze','też','także','potem','wtedy','zaraz','ja','ty','on','ona','ono','my','wy','oni','one']);
+const STOP=new Set(['jest','są','było','będzie','nie','się','to','ten','ta','te','jak','ale','czy','że','który','która','które','tego','tej','tym','oraz','albo','lub','tylko','bardzo','też','już','jeszcze','teraz','tutaj','proszę','dobrze','trochę']);
+function tileSplit(pe){
+ const words=pe.replace(/[“”„"«»()]/g,' ').split(/\s+/).map(r=>r.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'')).filter(Boolean);
+ const caps=new Set();words.forEach((x,i)=>{if(i>0&&/^\p{Lu}/u.test(x))caps.add(x.toLowerCase())});
+ const w2=words.map((x,i)=>{if(i>0)return x;const l=x.toLowerCase();return PROPER.has(l)||caps.has(l)?x:l});
+ const out=[];for(let i=0;i<w2.length;i++){if([...w2[i]].length===1&&i<w2.length-1){out.push(w2[i]+' '+w2[i+1]);i++}else out.push(w2[i])}
+ return out}
+function pickKeys(toks,target){const sc=t=>{const bare=lc(t).replace(/^\p{L} /u,'');let s=bare.replace(/\s/g,'').length;if(STOP.has(bare))s-=20;if(target&&lc(t).includes(lc(target)))s+=30;return s};
+ const idx=toks.map((t,i)=>i).sort((a,b)=>sc(toks[b])-sc(toks[a])||a-b),n=Math.min(4,Math.max(3,Math.round(toks.length*.35)));return new Set(idx.slice(0,n).filter(i=>sc(toks[i])>3))}
+function decoyFor(w,toks,tg){if(!tg)return null;const t=lc(tg),have=f=>toks.some(x=>lc(x)===f),out=[],head=lc(w.pl),gi=gramInfo(w);
+ if(head!==t&&!have(head))out.push(head);
+ if(gi&&gi.t==='verb')gi.f.forEach(x=>{const f=lc(x.f);if(f!==t&&!have(f))out.push(f)});
+ if(gi&&gi.t==='noun'&&gi.g==='F'){const v=t.endsWith('a')?t.slice(0,-1)+'ę':t.endsWith('ę')?t.slice(0,-1)+'a':null;if(v&&!have(v))out.push(v)}
+ return out.length?out[Math.random()*out.length|0]:null}
+const bn=t=>lc(t);
+function prefixInfo(pl,an){let i=0,j=0,k=0;while(i<pl.length){if(FLEX.has(pl[i])){i++;k=i;continue}while(j<an.length&&FLEX.has(an[j]))j++;if(j<an.length&&pl[i]===an[j]){i++;j++;k=i}else break}return{k,j}}
+function seqOK(pl,an){if(pl.length===an.length&&pl.every((x,i)=>x===an[i]))return true;const a=pl.filter(x=>!FLEX.has(x)),b=an.filter(x=>!FLEX.has(x)),fa=pl.filter(x=>FLEX.has(x)).sort(),fb=an.filter(x=>FLEX.has(x)).sort();return pl.length===an.length&&a.length===b.length&&a.every((x,i)=>x===b[i])&&fa.join('|')===fb.join('|')}
+function bReorder(arr,from,to,locked){const a=arr.slice(),[m]=a.splice(from,1);if(from<to)to--;to=Math.max(locked,Math.min(a.length,to));a.splice(to,0,m);return a}
+let B={cur:null,last:null,empty:false},BD=null;
+function nextBuild(){
+ B.cur=null;const p=pool(),els=p.map(w=>({w,toks:tileSplit(splitEx(w.ex||'')[0])})).filter(x=>x.toks.length>=3);
+ B.empty=!els.length;if(B.empty)return;
+ const w=pickW(els.map(x=>x.w),B.last),it=els.find(x=>x.w.id===w.id),toks=it.toks,[pe,tr]=splitEx(w.ex),pz=puzzleOf(w),tg=pz?pz.ans:null;
+ let keys=null;if(toks.length>=8){keys=pickKeys(toks,tg);if(keys.size<3)keys=null}
+ const tiles={},ans=[],pattern=keys?[]:null;let nid=1;
+ toks.forEach((t,i)=>{if(keys&&!keys.has(i)){pattern.push({fixed:t});return}const id=nid++;tiles[id]={id,t};ans.push(id);if(keys)pattern.push({slot:true})});
+ let board=ans.slice();if(pref.traps){const d=decoyFor(w,toks,tg);if(d){const id=nid++;tiles[id]={id,t:d,dec:true};board.push(id)}}
+ for(let k=0;k<8;k++){board=shuf(board);if(board.join()!==ans.join())break}
+ const pos={};board.forEach((id,i)=>pos[id]=i);const last=pe.trim().slice(-1);
+ B.cur={w,pe,clue:tr||w.en,tiles,ans,pattern,board,pos,placed:[],hist:[],locked:0,wrongIdx:-1,hints:0,failed:false,solved:false,msg:'',chg:'',target:tg,end:'?!'.includes(last)?last:'.'};B.last=w.id}
+const bBoardSort=b=>b.board.sort((x,y)=>b.pos[x]-b.pos[y]);
+const bPush=b=>{b.hist.push(b.placed.slice());if(b.hist.length>60)b.hist.shift()};
+function bTap(id){const b=B.cur;if(!b||b.solved)return;if(b.placed.length>=b.ans.length)return toast('The row is full. Tap a tile to send it back, or press Check');bPush(b);b.board=b.board.filter(x=>x!==id);b.placed.push(id);b.wrongIdx=-1;b.msg='';sfx.tile();render()}
+function bBack(i){const b=B.cur;if(!b||b.solved||i<b.locked||i>=b.placed.length)return;bPush(b);b.board.push(b.placed.splice(i,1)[0]);bBoardSort(b);b.wrongIdx=-1;b.msg='';sfx.tile();render()}
+function bUndo(){const b=B.cur;if(!b||b.solved)return;while(b.hist.length){const prev=b.hist.pop();if(prev.length>=b.locked&&prev.slice(0,b.locked).join()===b.placed.slice(0,b.locked).join()){const set=new Set(prev);b.board=Object.keys(b.tiles).map(Number).filter(id=>!set.has(id));b.placed=prev;bBoardSort(b);b.wrongIdx=-1;b.msg='';sfx.tile();render();return}}toast('Nothing to undo')}
+function bHint(){const b=B.cur;if(!b||b.solved)return;const an=b.ans.map(id=>bn(b.tiles[id].t)),txt=()=>b.placed.map(id=>bn(b.tiles[id].t));
+ const {k}=prefixInfo(txt(),an),keep=Math.max(k,b.locked);bPush(b);b.placed.splice(keep).forEach(id=>b.board.push(id));
+ const {j}=prefixInfo(txt(),an);let tid=null;for(let n=j;n<an.length&&!tid;n++)tid=b.board.find(id=>!b.tiles[id].dec&&bn(b.tiles[id].t)===an[n])||null;
+ if(!tid){b.hist.pop();toast('Everything is placed. Press Check');return}
+ b.board=b.board.filter(x=>x!==tid);b.placed.push(tid);b.locked=b.placed.length;b.hints++;b.wrongIdx=-1;b.msg='Hint added. That tile is locked in green.';bBoardSort(b);sfx.tile();render()}
+function bCheck(){const b=B.cur;if(!b||b.solved)return;if(!b.placed.length)return toast('Tap some tiles first');
+ const pl=b.placed.map(id=>bn(b.tiles[id].t)),an=b.ans.map(id=>bn(b.tiles[id].t)),full=pl.length===an.length;
+ if(full&&seqOK(pl,an))return buildSuccess(b);
+ const {k}=prefixInfo(pl,an);b.locked=Math.max(b.locked,Math.min(k,pl.length));
+ if(!full&&k===pl.length){b.wrongIdx=-1;b.msg=`So far so good! ${an.length-pl.length} more to go.`;sfx.ev('soft',2);render();return}
+ b.wrongIdx=k<pl.length?k:-1;b.msg=k===0?'Not quite. Try a different first tile (pink).':`The first ${k} tile${k>1?'s are':' is'} right (green). Look at the pink one.`;
+ if(!b.failed){b.failed=true;if(pref.cram){const[lo,ln]=lvl(b.w,-1);b.chg=lvMsg(lo,ln,-1)}}
+ sfx.ev('bad',2);render()}
+function grammarNote(b){const w=b.w,tg=b.target;if(!tg)return'';const head=lc(w.pl),t=lc(tg),gi=gramInfo(w),out=[];
+ if(gi&&gi.t==='verb'){const m=gi.f.find(x=>lc(x.f)===t);out.push(m?`\u201c${tg}\u201d is the ${m.label} form of ${w.pl}.`:t===head?`\u201c${tg}\u201d is the base form (infinitive).`:`\u201c${tg}\u201d is a changed form of ${w.pl}.`)}
+ else{if(t===head)out.push(`\u201c${tg}\u201d is the base form, as in your word list.`);else{let i=0;while(i<t.length&&i<head.length&&t[i]===head[i])i++;out.push(`\u201c${tg}\u201d is a changed form of \u201c${head}\u201d: the ending -${head.slice(i)||'\u2205'} becomes -${t.slice(i)||'\u2205'}.`)}
+  if(gi&&gi.t==='noun')out.push(`Gender: ${GEN[gi.g].p} \u2022 ${GEN[gi.g].n}.`)}
+ return out.join(' ')}
+function buildSuccess(b){b.solved=true;b.wrongIdx=-1;b.locked=b.placed.length;sfx.ev('good',2);countCard();
+ if(!b.failed&&!b.hints){const[lo,ln]=lvl(b.w,1);b.chg=lvMsg(lo,ln,1);b.msg='Perfect, first try!'}else b.msg=b.hints?'Solved with a hint. Nice work!':'Solved. Nice work!';
+ Q.streak++;Q.best=Math.max(Q.best,Q.streak);const vis=VISITORS.find(v=>v[0]===Q.streak);if(vis){toast(vToast(vis,'stopped by to cheer you on!'));pops(20);sfx.ev('visitor:'+vis[1],5)}
+ addTray(vis?2300:0);setTimeout(()=>say(b.pe),450);render()}
+function toggleTraps(){pref.traps=!pref.traps;savePref();nextBuild();render()}
+function bRow(b){const cap=t=>t.charAt(0).toUpperCase()+t.slice(1),items=[];
+ if(b.pattern){let k=0;b.pattern.forEach(p=>{if(p.fixed)items.push({k:'fixed',t:p.fixed});else{const id=b.placed[k];items.push(id!==undefined?{k:'pl',t:b.tiles[id].t,i:k}:{k:'empty'});k++}})}
+ else b.placed.forEach((id,i)=>items.push({k:'pl',t:b.tiles[id].t,i}));
+ const html=items.map((it,n)=>{const t=n===0&&it.t?cap(it.t):it.t;if(it.k==='fixed')return `<span class="tile bt given">${esc(t)}</span>`;if(it.k==='empty')return `<span class="tile bt slot0" aria-hidden="true"></span>`;
+  const lk=it.i<b.locked||b.solved,cls='tile bt pl'+(lk?' lock':'')+(it.i===b.wrongIdx?' bad':'');
+  return lk?`<span class="${cls}" data-i="${it.i}">${esc(t)}</span>`:`<button class="${cls}" data-i="${it.i}" onpointerdown="bDown(event,${it.i})" onclick="if(event.detail===0)bBack(${it.i})">${esc(t)}</button>`}).join('');
+ return html+(items.length?`<span class="bdot">${b.end}</span>`:'<span class="text-sm font-bold opacity-60">Tap the tiles below to build the sentence</span>')}
+const emptyBuild=()=>`<div class="stk p-6 text-center" style="background:var(--mint)"><div class="die inline-block bob">${ART.cupcake(100)}</div><h2 class="text-2xl font-extrabold mt-2">No sentences to build yet</h2><p class="font-bold mb-3">Build Sentence needs words with an example sentence of 3 or more words${pref.cram?' (Cram Tough is on, so only L1 and L2 words count)':''}. Add some in the Word Bank, or try Word Quiz.</p><button class="btn pink" onclick="setQMode('word')">Word Quiz</button></div>`;
+function buildView(){
+ if(!B.cur)nextBuild();if(!B.cur)return layout(qToggle()+emptyBuild());
+ const b=B.cur,w=b.w,sv=visitorFor(Q.streak),cloze=!!b.pattern;
+ const slots=Array.from({length:8},(_,i)=>i<Q.bento.length?`<div class="slot f"><span>${ART.paczek(28,GL[i])}</span></div>`:`<div class="slot"></div>`).join('');
+ const tray=`<div class="stk p-3 mb-4" style="background:var(--pink)"><div class="flex items-center justify-between gap-2 mb-2"><div class="flex items-center gap-2 font-extrabold min-w-0"><span class="die shrink-0">${ART.paczek(34)}</span><span class="min-w-0 break-words leading-tight">${esc(pref.theme)}</span></div><div class="font-extrabold shrink-0 flex items-center gap-1 text-sm">${sv?`<span class="die" role="img" aria-label="${sv[2]} is visiting" style="display:inline-flex;margin-right:.25rem">${ART[sv[1]](30)}</span>`:''}${ico('flame',18)} Streak ${Q.streak}</div></div><div class="grid grid-cols-8 gap-2">${slots}</div></div>`;
+ const board=b.board.map(id=>`<button class="tile bt" onclick="bTap(${id})">${esc(b.tiles[id].t)}</button>`).join('');
+ const btns=`<div class="flex gap-3 justify-center mt-4 flex-wrap"><button class="btn cream inline-flex items-center gap-2" style="min-height:46px" onclick="bUndo()">${ico('undo',18)} Undo</button><button class="btn pink inline-flex items-center gap-2" style="min-height:46px" onclick="bHint()">${ico('sparkle',18)} Hint</button><button class="btn mint big inline-flex items-center gap-2" onclick="bCheck()">${ico('glazed',22)} Check</button></div>`;
+ const note=grammarNote(b);
+ const done=`<div class="stk p-4 mt-4 text-left" style="background:var(--mint)"><p class="font-extrabold">${esc(b.pe)}</p><p class="text-sm italic opacity-75">${esc(b.clue)}</p>${note?`<p class="text-sm font-bold mt-2">${esc(note)}</p>`:''}${b.chg?`<p class="text-sm font-bold mt-1">${b.chg}</p>`:''}<button class="btn pink mt-2 inline-flex items-center justify-center gap-2 min-w-[132px] py-2 px-5" onclick="say(${q(b.pe)})">${SPEAKER} Listen</button></div><div class="text-center mt-4"><button class="btn mint inline-flex items-center gap-2" onclick="nextBuild();render()">Next ${ico('next',20)}</button></div>`;
+ return layout(qToggle()+tray+`<div class="stk p-5 text-center" style="background:var(--yellow)"><div class="mb-1">${badge(w,1)}</div><p class="text-sm font-bold opacity-70">Build the sentence${cloze?' (fill in the key words)':''}</p><div class="text-xl font-extrabold my-2 break-words" style="line-height:1.3">${esc(b.clue)}</div></div>
+ <div id="brow" class="brow" aria-label="Your sentence">${bRow(b)}</div><div class="bmsg" role="status" aria-live="polite">${esc(b.msg)}</div>
+ ${b.solved?done:`<div class="bboard">${board}</div>${btns}<div class="text-center mt-4"><button class="pill pillS ${pref.traps?'act':''}" style="display:inline-flex" aria-pressed="${pref.traps}" onclick="toggleTraps()">Form traps: ${pref.traps?'ON':'OFF'}</button></div>`}`)}
+function bDown(e,i){const b=B.cur;if(!b||b.solved||i<b.locked)return;BD={i,x:e.clientX,y:e.clientY,moved:false,id:e.pointerId,el:e.currentTarget};try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}}
+document.addEventListener('pointermove',e=>{if(!BD||e.pointerId!==BD.id)return;const dx=e.clientX-BD.x,dy=e.clientY-BD.y;if(!BD.moved&&Math.hypot(dx,dy)>8){BD.moved=true;BD.el.classList.add('drag')}if(BD.moved)BD.el.style.transform=`translate(${dx}px,${dy}px)`});
+document.addEventListener('pointerup',e=>{if(!BD||e.pointerId!==BD.id)return;const d=BD;BD=null;if(!d.moved){bBack(d.i);return}
+ const b=B.cur;let best=null,bd=1e9;document.querySelectorAll('#brow [data-i]').forEach(x=>{if(+x.dataset.i===d.i)return;const r=x.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dist=Math.hypot(e.clientX-cx,e.clientY-cy);if(dist<bd){bd=dist;best={i:+x.dataset.i,before:e.clientX<cx}}});
+ if(!b||!best){render();return}bPush(b);b.placed=bReorder(b.placed,d.i,best.before?best.i:best.i+1,b.locked);b.wrongIdx=-1;b.msg='';sfx.tile();render()});
+document.addEventListener('pointercancel',()=>{if(BD){BD=null;render()}});
+function setQMode(k){pref.qmode=k;savePref();if(k==='build'){B.cur=null;nextBuild()}else{Q.cur=null;nextQ()}render()}
 function nextQ(){
  Q.noPuzzle=false;const p=pool();if(!p.length||words.length<2){Q.cur=null;return}
  if(pref.qmode==='sentence'){const el=p.filter(x=>puzzleOf(x));if(!el.length){Q.cur=null;Q.noPuzzle=true;return}
@@ -474,6 +575,7 @@ function nextQ(){
  Q.cur={w,rev,opts:shuf([w,...others]),pick:null};Q.answered=false}
 function viewQuiz(){
  if(words.length<2)return `<div class="stk p-5 text-center font-bold">Add at least 2 words in the Words notebook to play!</div>`;
+ if(pref.qmode==='build')return buildView();
  if(!Q.cur)nextQ();if(!Q.cur)return layout(qToggle()+(Q.noPuzzle?puzzleEmpty():noCram()));
  const {w,rev,opts,pick,sentence}=Q.cur,vis=visitorFor(Q.streak),arrive=Q.arrive;Q.arrive=false;
  const slots=Array.from({length:8},(_,i)=>i<Q.bento.length?`<div class="slot f"><span>${ART.paczek(52,GL[i])}</span></div>`:`<div class="slot"></div>`).join('');
@@ -531,7 +633,7 @@ const sfx=(()=>{let ctx=null,out=null,noise=null,pend=null,pt=0,duckT=0,fl=0;
   good(t){const r=rp();tone(659*r,t,.2,{g:.3,partial:3,type:'triangle'});tone(880*r,t+.1,.3,{g:.3,partial:3,type:'triangle'})},
   bad(t){const r=rp();tone(190*r,t,.14,{g:.5,bend:.62});hiss(t,.03,{f:900,q:2,g:.12})},
   soft(t){const r=rp();tone(300*r,t,.09,{g:.28,bend:.8});hiss(t,.02,{f:1400,q:2,g:.06})},
-  match(t,n){const r=Math.pow(2,Math.min(n,7)/12)*rp();[2350,3480,4720].forEach((f,i)=>tone(f*r,t,.22-.05*i,{g:.16/(i+1)}))},
+  match(t,n){const r=Math.pow(2,Math.min(n,6)*2/12)*(1+(Math.random()-.5)*.02);[2350,3480,4720].forEach((f,i)=>tone(f*r,t,.22-.05*i,{g:.16/(i+1)}))},
   glaze(t){tone(1568,t,.18,{g:.16});tone(2093,t+.07,.22,{g:.14})},
   tile(t){const r=rp();hiss(t,.035,{f:1300*r,q:3,g:.2});tone(520*r,t,.05,{g:.16,bend:.7})},
   jingle(t){[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.12,.28,{g:.28,partial:3,pg:.2,type:'triangle'}));tone(2093,t+.55,.9,{g:.18,partial:1.5,pg:.5})},
@@ -659,7 +761,7 @@ function openBank(keep){if(!keep)bankMsg='';editId=null;
   <div class="flex gap-2 flex-wrap mt-2 mb-3" id="wpills"></div>
   <ul class="wlist" id="wlist"></ul>
  </div></div>`;renderAddBar();renderPills();renderList()}
-function closeBank(){bankMsg='';bankQ='';bankLv=0;editId=null;document.getElementById('modal').innerHTML='';Q.cur=null;M.tiles=[];FM.cur=null;idx=0;St.cur=null;St.hist=[];if(mode==='forms')nextForm();if(mode==='quiz')nextQ();if(mode==='match')newMatch();render()}
+function closeBank(){bankMsg='';bankQ='';bankLv=0;editId=null;document.getElementById('modal').innerHTML='';Q.cur=null;M.tiles=[];FM.cur=null;B.cur=null;idx=0;St.cur=null;St.hist=[];if(mode==='forms')nextForm();if(mode==='quiz')nextQ();if(mode==='match')newMatch();render()}
 function addWords(){
  const text=document.getElementById('paste').value;
  const rows=text.split(/\r?\n/).map(r=>r.trim()).filter(r=>r&&!r.startsWith('//')&&!r.startsWith('#'));
